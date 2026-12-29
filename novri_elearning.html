@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="sepia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novriyandi, S.E., Gr. — e-Learning</title>
+  <meta name="description" content="Portal e-Learning, 15 kisah inspiratif pengembangan diri, ruang diskusi, Studio Penulis, dan profil Novriyandi, S.E., Gr." />
+  <style>
+    :root {
+      --bg: #f4ecd8;
+      --surface: #fbf6e8;
+      --surface-soft: #ebe0c7;
+      --text: #382c1e;
+      --text-muted: #6d5b45;
+      --accent: #8a4b25;
+      --accent-soft: #ecd9be;
+      --border: #d9c9a8;
+      --shadow: 0 8px 24px rgba(56, 44, 30, 0.08);
+      --radius: 16px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --reader-size: 15px;
+    }
+    [data-theme="light"] {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --text: #1c2430;
+      --text-muted: #5a6678;
+      --accent: #8c3a2b;
+      --accent-soft: #f5e5e1;
+      --border: #dce3ec;
+      --shadow: 0 8px 24px rgba(20, 41, 77, 0.07);
+    }
+    [data-theme="dark"] {
+      --bg: #14181d;
+      --surface: #1d232b;
+      --surface-soft: #262e38;
+      --text: #e9e4d9;
+      --text-muted: #a6adb7;
+      --accent: #df9a6d;
+      --accent-soft: #33271f;
+      --border: #323c48;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    #read-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--text-muted));
+      z-index: 999; transition: width 0.1s linear;
+    }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .header-inner {
+      max-width: 1040px; margin: 0 auto; padding: 0.65rem 1rem 0.6rem;
+    }
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.55rem;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 0.68rem; cursor: pointer;
+    }
+    .brand-avatar {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+      object-position: center top; border: 2px solid var(--accent);
+      background: var(--surface-soft); flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700;
+      color: var(--text); line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+    }
+
+    .tools-bar {
+      display: flex; align-items: center; gap: 0.38rem; flex-wrap: wrap;
+    }
+    .tool-btn {
+      background: var(--surface-soft); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 0.28rem 0.62rem; font-size: 0.76rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.28rem;
+      transition: all 0.2s ease;
+    }
+    .tool-btn:hover, .tool-btn.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .rain-vol { width: 62px; accent-color: var(--accent); vertical-align: middle; }
+
+    /* 5 Ikon Medali Bulat Seni Tinggi Menetap di Bawah Nama */
+    .nav-medallion-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.4rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--border);
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.26rem; padding: 0.32rem 0.2rem; border-radius: 12px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); font-size: 0.72rem; font-weight: 700;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .nav-orb {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; position: relative;
+      background: radial-gradient(circle at 30% 25%, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1.5px solid var(--border);
+      color: var(--accent);
+      box-shadow: 0 3px 10px rgba(56, 44, 30, 0.08), inset 0 1px 2px rgba(255,255,255,0.6);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, background 0.24s ease, border-color 0.24s ease;
+      pointer-events: none;
+    }
+    .nav-orb::before {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%;
+      border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent);
+      opacity: 0; transition: opacity 0.24s ease, transform 0.6s linear;
+      pointer-events: none;
+    }
+    .nav-orb svg { width: 17px; height: 17px; pointer-events: none; }
+    .nav-btn span.nav-lbl { pointer-events: none; letter-spacing: 0.01em; }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn:hover .nav-orb {
+      transform: translateY(-2px) scale(1.06);
+      border-color: var(--accent);
+      box-shadow: 0 6px 14px rgba(138, 75, 37, 0.2);
+    }
+    .nav-btn:hover .nav-orb::before { opacity: 0.75; }
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn.active .nav-orb {
+      background: linear-gradient(135deg, var(--accent) 0%, #5b2e14 100%);
+      border-color: var(--accent); color: #fff;
+      box-shadow: 0 6px 16px rgba(138, 75, 37, 0.34);
+      transform: translateY(-2px) scale(1.06);
+    }
+    .nav-btn.active .nav-orb::before {
+      opacity: 1;
+      animation: orbitSpin 12s linear infinite;
+    }
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @media (max-width: 520px) {
+      .nav-orb { width: 32px; height: 32px; }
+      .nav-orb svg { width: 15px; height: 15px; }
+      .nav-btn { font-size: 0.68rem; }
+    }
+
+    .main-wrap { max-width: 1040px; margin: 0 auto; padding: 1.35rem 1rem 3.5rem; }
+    .view-section { display: none; animation: fadeIn 0.25s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.35rem;
+      box-shadow: var(--shadow); margin-bottom: 1.25rem;
+    }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.1rem;
+      padding-bottom: 0.65rem; border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-family: var(--font-serif); font-size: 1.42rem; color: var(--text); line-height: 1.25;
+    }
+    .section-sub { font-size: 0.88rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.54rem 1.02rem; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-wa { background: #1e8e4e; color: #fff; }
+    .btn-wa:hover { background: #17743f; transform: translateY(-1px); }
+    .btn-outline { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger { background: #b53a3a; color: #fff; }
+    .btn-sm { padding: 0.36rem 0.7rem; font-size: 0.77rem; border-radius: 8px; }
+
+    .badge {
+      display: inline-block; padding: 0.2rem 0.58rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .badge-warm { background: var(--accent-soft); color: var(--accent); }
+    .badge-neutral { background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border); }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-soft) 100%);
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 1.4rem; align-items: center;
+    }
+    @media (max-width: 720px) { .hero-card { grid-template-columns: 1fr; } }
+    .hero-title {
+      font-family: var(--font-serif); font-size: 1.78rem; color: var(--text);
+      line-height: 1.28; margin: 0.45rem 0 0.7rem;
+    }
+    .hero-desc { color: var(--text-muted); margin-bottom: 1.1rem; font-size: 0.94rem; }
+    .hero-actions { display: flex; gap: 0.55rem; flex-wrap: wrap; }
+    .hero-ebook-panel {
+      background: linear-gradient(145deg, #2d2118 0%, #5b331b 55%, #8a4b25 100%);
+      color: #fbf6e8; border-radius: 14px; padding: 1.3rem 1.15rem; position: relative;
+      overflow: hidden; box-shadow: -6px 8px 0 rgba(138,75,37,0.22);
+    }
+    .hero-ebook-panel h3 { font-family: var(--font-serif); font-size: 1.15rem; margin: 0.45rem 0 0.35rem; color: #fff; }
+    .hero-ebook-panel p { font-size: 0.82rem; opacity: 0.92; margin-bottom: 0.85rem; }
+
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-bottom: 1.35rem;
+    }
+    @media (max-width: 680px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-tile {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 0.88rem 0.95rem; text-align: center;
+    }
+    .stat-tile strong { display: block; font-family: var(--font-serif); font-size: 1.35rem; color: var(--accent); }
+    .stat-tile span { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+
+    .filter-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    .search-input, .form-input, .form-textarea, .form-select {
+      width: 100%; padding: 0.6rem 0.82rem; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 0.88rem; outline: none;
+    }
+    .search-input:focus, .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .essay-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .essay-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.12rem; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 0.75rem; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .essay-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .essay-card-title {
+      font-family: var(--font-serif); font-size: 1.02rem; color: var(--text);
+      margin: 0.42rem 0 0.3rem; cursor: pointer; line-height: 1.38; font-weight: 700;
+    }
+    .essay-card-title:hover { color: var(--accent); }
+    .essay-card-excerpt {
+      font-size: 0.84rem; color: var(--text-muted); line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .essay-card-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      padding-top: 0.65rem; border-top: 1px dashed var(--border); flex-wrap: wrap;
+    }
+
+    .reader-article {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem 1.85rem;
+      box-shadow: var(--shadow); max-width: 780px; margin: 0 auto;
+    }
+    @media (max-width: 600px) { .reader-article { padding: 1.2rem 1.05rem; } }
+    .reader-title {
+      font-family: var(--font-serif); font-size: 1.48rem; color: var(--text);
+      line-height: 1.32; margin: 0.5rem 0 0.4rem; font-weight: 700;
+    }
+    .reader-meta {
+      display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.8rem;
+      color: var(--text-muted); margin-bottom: 1.2rem; padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .reader-body {
+      font-family: var(--font-serif); font-size: var(--reader-size);
+      line-height: 1.82; color: var(--text);
+    }
+    .reader-body p {
+      margin-bottom: 1.08rem; text-align: justify;
+      font-size: var(--reader-size); color: var(--text);
+    }
+    .reader-body strong, .reader-body em {
+      font-size: inherit; color: var(--text);
+    }
+    .rb-h3 {
+      font-family: var(--font-serif); font-size: calc(var(--reader-size) + 1.5px);
+      font-weight: 700; color: var(--text);
+      margin: 1.55rem 0 0.65rem; padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .quote-box {
+      margin: 1.35rem 0; padding: 0.9rem 1.15rem;
+      border-left: 3px solid var(--accent);
+      background: var(--surface-soft); border-radius: 0 10px 10px 0;
+      font-style: italic; font-size: var(--reader-size); color: var(--text);
+    }
+    .story-nav {
+      display: flex; justify-content: space-between; gap: 0.65rem; flex-wrap: wrap;
+      margin-top: 1.7rem; padding-top: 1.1rem; border-top: 1px solid var(--border);
+    }
+
+    .profile-hero {
+      display: grid; grid-template-columns: 175px 1fr; gap: 1.35rem; align-items: center;
+    }
+    @media (max-width: 640px) { .profile-hero { grid-template-columns: 1fr; text-align: center; } }
+    .profile-photo-wrap { display: flex; flex-direction: column; align-items: center; gap: 0.55rem; }
+    .profile-photo {
+      width: 162px; height: 162px; border-radius: 20px; object-fit: cover;
+      object-position: center top; border: 3px solid var(--accent);
+      box-shadow: -5px 6px 0 var(--text-muted); background: var(--surface-soft);
+    }
+    .ebook-link-card {
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.9rem; flex-wrap: wrap;
+    }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    .profile-h3 {
+      font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.7rem; padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .profile-list { margin-left: 1.15rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.88rem; }
+
+    .split-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 1.15rem; align-items: start; }
+    @media (max-width: 820px) { .split-grid { grid-template-columns: 1fr; } }
+    .thread-item {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.95rem; margin-bottom: 0.85rem;
+    }
+    .reply-item {
+      margin-top: 0.55rem; margin-left: 0.9rem; padding: 0.55rem 0.75rem;
+      border-left: 3px solid var(--accent); background: var(--surface);
+      border-radius: 0 8px 8px 0; font-size: 0.84rem;
+    }
+    .inline-reply-box {
+      display: none; margin-top: 0.65rem; gap: 0.45rem; flex-direction: column;
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 10px; padding: 0.65rem;
+    }
+    .inline-reply-box.open { display: flex; }
+    .chat-box {
+      height: 340px; overflow-y: auto; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 12px; padding: 0.85rem;
+      display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 0.75rem;
+    }
+    .chat-msg { max-width: 86%; padding: 0.6rem 0.85rem; border-radius: 12px; font-size: 0.86rem; }
+    .chat-msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 3px; }
+    .chat-msg.author { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 3px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 20, 28, 0.65);
+      display: none; place-items: center; z-index: 500; padding: 1rem;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; max-width: 560px; width: 100%; padding: 1.3rem;
+      max-height: 92vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .share-canvas-preview {
+      width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border);
+      display: block; margin: 0.8rem 0; background: #f4ecd8;
+    }
+
+    .info-box {
+      border-radius: 12px; padding: 1rem 1.15rem; margin-top: 1.1rem;
+      border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      background: var(--bg); font-size: 0.88rem; text-align: left;
+    }
+    .info-box ul { margin: 0.4rem 0 0 1.2rem; }
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text); color: var(--surface); padding: 0.62rem 1.15rem;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 600; z-index: 999;
+      opacity: 0; transition: all 0.25s ease; pointer-events: none;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    footer.site-footer {
+      text-align: center; padding: 1.4rem 1rem 2.1rem; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand" onclick="switchView('beranda')">
+          <img id="header-avatar" class="brand-avatar" alt="Foto Novriyandi, S.E., Gr." />
+          <div>
+            <div class="brand-title">Novriyandi, S.E., Gr.</div>
+            <div class="brand-sub">e-Learning</div>
+          </div>
+        </div>
+        <div class="tools-bar">
+          <button type="button" class="tool-btn" id="btn-theme" onclick="cycleTheme()" title="Ganti Tema">Sepia</button>
+          <button type="button" class="tool-btn" onclick="changeFontSize(-1)" title="Perkecil Huruf">A-</button>
+          <button type="button" class="tool-btn" onclick="changeFontSize(1)" title="Perbesar Huruf">A+</button>
+          <button type="button" class="tool-btn" id="btn-rain" onclick="toggleRain()" title="Suara Hujan">Hujan</button>
+          <input type="range" id="rain-vol" class="rain-vol" min="0" max="1" step="0.05" value="0.35" oninput="setRainVolume(this.value)" title="Volume Hujan" />
+        </div>
+      </div>
+
+      <nav class="nav-medallion-bar" aria-label="Navigasi Utama">
+        <button type="button" class="nav-btn active" data-view="beranda" onclick="switchView('beranda')">
+          <span class="nav-orb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5"/>
+              <path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"/>
+              <path d="M9.5 20.5v-5.5a2.5 2.5 0 0 1 5 0v5.5"/>
+            </svg>
+          </span>
+          <span class="nav-lbl">Beranda</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="profil" onclick="switchView('profil')">
+          <span class="nav-orb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.2" r="3.8"/>
+              <path d="M4.8 19.5a7.2 7.2 0 0 1 14.4 0"/>
+              <path d="M12 2.2v1.2"/>
+            </svg>
+          </span>
+          <span class="nav-lbl">Profil</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="tulisan" onclick="switchView('tulisan')">
+          <span class="nav-orb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3.5a2.4 2.4 0 0 1 3.4 3.4L9.2 18.1 4.5 19.5l1.4-4.7Z"/>
+              <path d="M13.5 7l3.5 3.5"/>
+              <path d="M4 21h16"/>
+            </svg>
+          </span>
+          <span class="nav-lbl">Tulisan</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="diskusi" onclick="switchView('diskusi')">
+          <span class="nav-orb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L4 20.5l1.3-4.2A8.5 8.5 0 1 1 21 11.5Z"/>
+              <circle cx="9.2" cy="11.5" r="0.8" fill="currentColor"/>
+              <circle cx="12" cy="11.5" r="0.8" fill="currentColor"/>
+              <circle cx="14.8" cy="11.5" r="0.8" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="nav-lbl">Diskusi</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="studio" onclick="switchView('studio')">
+          <span class="nav-orb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10.5" width="16" height="10" rx="2.5"/>
+              <path d="M8 10.5V7.2a4 4 0 0 1 8 0v3.3"/>
+              <circle cx="12" cy="15.5" r="1.3"/>
+            </svg>
+          </span>
+          <span class="nav-lbl">Studio</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <section id="view-beranda" class="view-section active">
+      <div class="card hero-card">
+        <div>
+          <span class="badge badge-warm">Portal Literasi &amp; e-Learning Mandiri</span>
+          <h1 class="hero-title">Ruang Tenang untuk Membaca, Mendidik, dan Merawat Kejernihan Pikir</h1>
+          <p class="hero-desc">
+            Selamat datang di portal <strong>e-Learning Novriyandi, S.E., Gr.</strong> Nikmati 15 kisah inspiratif yang saling menyambung dari tepi Batanghari hingga ruang kelas dan psikologi pengembangan diri, ruang diskusi terbuka, serta profil dan katalog karya lengkap.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="switchView('tulisan')">Jelajahi 15 Kisah</button>
+            <button type="button" class="btn btn-outline" onclick="switchView('profil')">Lihat Profil</button>
+            <button type="button" class="btn btn-outline" onclick="switchView('diskusi')">Ruang Diskusi</button>
+          </div>
+        </div>
+        <div class="hero-ebook-panel">
+          <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;">Laman Resmi</span>
+          <h3>Kumpulan e-Book Novriyandi</h3>
+          <p>Akses koleksi buku digital mandiri dan karya lengkap Novriyandi, S.E., Gr. di laman resmi.</p>
+          <a href="https://website-without-coding-4b1c8c.netlify.app" target="_blank" rel="noopener" class="btn btn-sm" style="background:#fbf6e8;color:#382c1e;">Buka Kumpulan e-Book →</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile"><strong id="stat-essay-count">15</strong><span>Kisah Terangkai</span></div>
+        <div class="stat-tile"><strong id="stat-word-count">9.000+</strong><span>Kata Bermakna</span></div>
+        <div class="stat-tile"><strong>5</strong><span>Topik Utama</span></div>
+        <div class="stat-tile"><strong>WA</strong><span>Kartu Bagikan PNG</span></div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Tulisan Pilihan Terbaru</h2>
+          <p class="section-sub">Setiap kisah saling menyambung, ditulis dengan bahasa santai penuh inspirasi ilmiah dan puncak cerita di bagian akhir.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="switchView('tulisan')">Lihat Semua →</button>
+      </div>
+      <div id="home-essay-list" class="essay-grid"></div>
+    </section>
+
+    <section id="view-profil" class="view-section">
+      <div class="card profile-hero">
+        <div class="profile-photo-wrap">
+          <img id="profile-photo" class="profile-photo" alt="Foto Biodata Novriyandi, S.E., Gr." />
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            Pasang / Ganti Foto
+            <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+          </label>
+        </div>
+        <div>
+          <span class="badge badge-neutral">Profil &amp; Portofolio</span>
+          <h1 style="font-family:var(--font-serif);font-size:1.72rem;color:var(--text);margin:0.35rem 0 0.25rem;">Novriyandi, S.E., Gr.</h1>
+          <p style="color:var(--accent);font-weight:700;margin-bottom:0.7rem;">Akademisi, Tenaga Pendidik, Penulis, dan Aktivis Ekonomi Syariah</p>
+          <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:0.55rem;">
+            <strong>Tempat, Tanggal Lahir:</strong> 23 November 1995 &nbsp;·&nbsp; <strong>Domisili:</strong> Kota Jambi, Provinsi Jambi<br/>
+            <strong>Profesi Utama:</strong> Tenaga Pendidik (Guru) di SDIT Nurul 'Ilmi 2 Jambi &amp; Akademisi<br/>
+            <strong>Kontak:</strong> <a href="mailto:yandinovri77@gmail.com">yandinovri77@gmail.com</a> &nbsp;·&nbsp; Instagram: <a href="https://instagram.com/novriiyandi" target="_blank" rel="noopener">@novriiyandi</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="ebook-link-card">
+        <div>
+          <strong style="font-family:var(--font-serif);font-size:1.05rem;color:var(--text);">Laman Resmi — Kumpulan e-Book Novriyandi</strong>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin-top:0.2rem;">Katalog buku digital mandiri dan kumpulan e-Book karya Novriyandi, S.E., Gr. tersedia di tautan resmi berikut.</p>
+        </div>
+        <a href="https://website-without-coding-4b1c8c.netlify.app" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Buka Kumpulan e-Book →</a>
+      </div>
+
+      <div class="profile-grid">
+        <div class="card">
+          <h3 class="profile-h3">Riwayat Pendidikan &amp; Sertifikasi</h3>
+          <ul class="profile-list">
+            <li><strong>Magister Ilmu Ekonomi (S2) — Universitas Jambi (2026 – Sekarang):</strong> Studi pascasarjana Program Studi Magister Ilmu Ekonomi.</li>
+            <li><strong>Pendidikan Profesi Guru (PPG) — Universitas Riau (2025):</strong> Program sertifikasi pendidik profesional bergelar <strong>Gr.</strong></li>
+            <li><strong>Sarjana Ekonomi (S1) — Universitas Jambi (Lulus 2017):</strong> Prodi Ekonomi Islam, FEB UNJA. Skripsi: <em>Pengaruh Bagi Hasil Terhadap Deposito Syariah Mudharabah Pada Bank BRI Syariah</em>.</li>
+            <li><strong>Sertifikasi Kompetensi Pendidik (JSIT Indonesia):</strong> Lulusan <em>Sekolah Online Kelas Cerdas Literasi Numerasi</em> (2022) &amp; pemegang <em>E-Sertifikat Ragam Aktivitas Pramuka</em>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="profile-h3">Kepemimpinan &amp; Organisasi</h3>
+          <ul class="profile-list">
+            <li><strong>Ketua Majelis Aspirasi Mahasiswa (MAM) Universitas Jambi (2017)</strong> — Pimpinan tertinggi lembaga legislatif mahasiswa KBM UNJA.</li>
+            <li><strong>Sekretaris Jenderal KSEI FOKUS FEB UNJA (2015–2016)</strong> &amp; <strong>Kepala Divisi SDI (Al-Fatih)</strong>.</li>
+            <li><strong>Ketua Panitia Pelaksana RAT XIX FOKUS FEB UNJA (2016)</strong>.</li>
+            <li><strong>Ketua Himpunan Mahasiswa Ekonomi Islam (HIMA EKIS) FEB UNJA (2014–2015)</strong>.</li>
+            <li><strong>Pengurus Inti Partai Bintang Mahasiswa (PBM) UNJA</strong>.</li>
+            <li><strong>Aktivis FoSSEI (Forum Silaturahim Studi Ekonomi Islam) Sumbagteng</strong>.</li>
+            <li><strong>Peserta Kelas Kepemimpinan Nasional (2022)</strong> — Institut Harkat Negeri.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="profile-h3">Prestasi Akademik &amp; Delegasi</h3>
+          <ul class="profile-list">
+            <li><strong>Juara 1 Lomba Karya Tulis Ilmiah (LKTI) Regional (2015)</strong> — Delegasi Universitas Jambi di Provinsi Riau.</li>
+            <li><strong>Juara 3 Olimpiade Ekonomi Islam Regional (2015)</strong> — Utusan mahasiswa FEB Universitas Jambi di Provinsi Riau.</li>
+            <li><strong>Delegasi Forum Regional FoSSEI Sumbagteng</strong> — Utusan resmi KSEI FOKUS FEB UNJA di Sumatera Barat.</li>
+            <li><strong>2nd Kompetisi Penelitian &amp; Karya Tulis Inovasi Investasi Keuangan Haji (BPKH, 2021)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="profile-h3">Karya Tulis, Publikasi &amp; Sosial</h3>
+          <ul class="profile-list">
+            <li><strong>Buku Digital Mandiri:</strong> <em>Payung Biru di Teras Perpustakaan</em> (2026) — tersedia di Laman Resmi Kumpulan e-Book Novriyandi.</li>
+            <li><strong>Antologi Terpublikasi (IDN Creation, 2022):</strong> Antologi Puisi <em>Manusia yang Gemar Mengeja Luka</em> (puisi <em>Angan Kerinduan</em>) &amp; Antologi Cerpen <em>Mata dan Mati</em>.</li>
+            <li><strong>Karya Pendidikan &amp; Akademik:</strong> Makalah Ekonometrika (2026), Lomba Guru Menulis Nasional Republika (2021), Esai Pemuda Institut Harkat Negeri (2021), serta Modul Ajar Kurikulum Merdeka.</li>
+            <li><strong>Sosial &amp; Filantropi:</strong> Kolaborasi Dakwah &amp; Sosial bersama Dai Peduli Jambi (2017) serta pengelolaan arsip &amp; kajian ZIS terkait <strong>OPSEZI</strong> Kota Jambi.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-tulisan" class="view-section">
+      <div id="essay-catalog-view">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Rangkaian 15 Kisah &amp; Esai Pengembangan Diri</h2>
+            <p class="section-sub">Mengalir utuh ke bawah tanpa halaman terpotong, seragam rapi, dan saling menyambung dari Kisah 01 sampai Kisah 15.</p>
+          </div>
+        </div>
+        <div class="filter-row">
+          <input type="search" id="essay-search" class="search-input" style="max-width:340px;" placeholder="Cari judul, topik, atau kata kunci..." oninput="renderEssays()" />
+          <div id="essay-cat-pills" style="display:flex;gap:0.35rem;flex-wrap:wrap;"></div>
+        </div>
+        <div id="essay-grid" class="essay-grid"></div>
+      </div>
+
+      <div id="essay-reader-view" style="display:none;">
+        <div style="display:flex;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;margin-bottom:1rem;max-width:780px;margin-left:auto;margin-right:auto;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeEssayReader()">← Kembali ke Daftar Tulisan</button>
+          <button type="button" class="btn btn-wa btn-sm" id="essay-reader-wa-btn">Bagikan Tulisan ke WA</button>
+        </div>
+        <article class="reader-article">
+          <div id="er-badges" style="display:flex;gap:0.4rem;flex-wrap:wrap;"></div>
+          <h1 id="er-title" class="reader-title"></h1>
+          <div id="er-meta" class="reader-meta"></div>
+          <div id="er-body" class="reader-body"></div>
+          <div class="story-nav" id="er-story-nav"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-diskusi" class="view-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Ruang Diskusi &amp; Obrolan dengan Penulis</h2>
+          <p class="section-sub">Berbagi kesan setelah membaca kisah, berdiskusi soal pendidikan dan pengembangan diri, atau menyapa penulis secara langsung.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3 class="profile-h3">Forum Diskusi Pembaca</h3>
+          <div style="display:flex;flex-direction:column;gap:0.55rem;margin-bottom:1.1rem;">
+            <input type="text" id="disc-name" class="form-input" placeholder="Nama Anda (misal: Rina — Guru SD)" />
+            <input type="text" id="disc-topic" class="form-input" placeholder="Topik diskusi..." />
+            <textarea id="disc-body" class="form-textarea" rows="3" placeholder="Tulis pertanyaan, refleksi, atau tanggapan Anda..."></textarea>
+            <button type="button" class="btn btn-primary" onclick="addDiscussionThread()">Kirim Utas Diskusi</button>
+          </div>
+          <div id="disc-list"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+            <h3 class="profile-h3" style="margin-bottom:0;border:none;padding:0;">Obrolan dengan Penulis</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="btn-author-mode" onclick="toggleAuthorPinPanel()">Mode Penulis</button>
+          </div>
+          <div id="author-pin-panel" style="display:none;margin-bottom:0.75rem;gap:0.4rem;align-items:center;">
+            <input type="password" id="author-pin-input" class="form-input" maxlength="6" placeholder="PIN Penulis..." onkeydown="if(event.key==='Enter')activateAuthorChat()" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="activateAuthorChat()">Aktifkan</button>
+          </div>
+          <div id="chat-messages" class="chat-box"></div>
+          <div style="display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+            <button type="button" class="tool-btn" onclick="quickChat('Di mana saya bisa membaca kumpulan e-Book Novriyandi?')">Kumpulan e-Book</button>
+            <button type="button" class="tool-btn" onclick="quickChat('Bolehkah saya mengirim tulisan untuk dimuat?')">Kirim Tulisan</button>
+            <button type="button" class="tool-btn" onclick="quickChat('Tips mendidik siswa dengan hati?')">Tips Mendidik</button>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <input type="text" id="chat-input" class="form-input" placeholder="Tulis pesan untuk penulis..." onkeydown="if(event.key==='Enter')sendChatMessage()" />
+            <button type="button" class="btn btn-primary" onclick="sendChatMessage()">Kirim</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-studio" class="view-section">
+      <div id="studio-lock" class="card" style="max-width:560px;margin:0 auto;text-align:center;">
+        <h2 class="section-title" style="margin-bottom:0.3rem;">Studio Penulis Terkunci</h2>
+        <p class="section-sub" style="margin-bottom:1.1rem;">Masukkan PIN 6 digit khusus penulis untuk menambah tulisan baru, memperbarui foto biodata permanen, dan mengunduh file <code>novri.html</code> terbaru.</p>
+        <div style="display:flex;gap:0.5rem;max-width:320px;margin:0 auto 0.85rem;">
+          <input type="password" id="studio-pin-input" class="form-input" maxlength="6" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter')unlockStudio()" />
+          <button type="button" class="btn btn-outline btn-sm" onclick="togglePinVisibility()">Lihat</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="unlockStudio()">Buka Studio Penulis</button>
+        <div id="studio-pin-err" style="color:#b53a3a;font-size:0.84rem;margin-top:0.55rem;min-height:1.2em;"></div>
+
+        <div class="info-box">
+          <p><strong>Ingin ikut berkontribusi menulis di portal e-Learning ini?</strong></p>
+          <p style="margin-top:0.3rem;">Studio ini khusus dikelola oleh penulis utama. Apabila Anda ingin mengirim naskah esai, cerpen, atau artikel pendidikan, silakan hubungi:</p>
+          <ul>
+            <li><strong>Email:</strong> <a href="mailto:yandinovri77@gmail.com">yandinovri77@gmail.com</a></li>
+            <li><strong>Instagram:</strong> <a href="https://instagram.com/novriiyandi" target="_blank" rel="noopener">@novriiyandi</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="studio-panel" style="display:none;">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Studio Penulis — Terbuka</h2>
+            <p class="section-sub">Kelola tulisan, pasang foto biodata permanen, dan ekspor file <code>novri.html</code> siap unggah.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exportStandaloneHTML()">Unduh novri.html Terbaru</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="lockStudio()">Kunci Studio</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3 class="profile-h3">Tambah Tulisan Baru</h3>
+            <div style="display:flex;flex-direction:column;gap:0.65rem;">
+              <input type="text" id="st-title" class="form-input" placeholder="Judul tulisan..." />
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;">
+                <select id="st-cat" class="form-select">
+                  <option value="Psikologi Diri">Psikologi Diri</option>
+                  <option value="Pendidikan">Pendidikan</option>
+                  <option value="Literasi & Numerasi">Literasi &amp; Numerasi</option>
+                  <option value="Cerpen & Ekonomi">Cerpen &amp; Ekonomi</option>
+                  <option value="Refleksi">Refleksi</option>
+                </select>
+                <input type="text" id="st-series" class="form-input" placeholder="Label seri (mis. Kisah 16)" value="Tulisan Baru" />
+              </div>
+              <input type="text" id="st-quote" class="form-input" placeholder="Kutipan utama tulisan (opsional)..." />
+              <textarea id="st-body" class="form-textarea" rows="8" placeholder="Tulis isi artikel dalam bentuk prosa. Pisahkan paragraf dengan satu baris kosong. Gunakan ### pada baris tersendiri untuk subjudul."></textarea>
+              <button type="button" class="btn btn-primary" onclick="publishNewEssay()">Terbitkan ke Daftar Tulisan</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="profile-h3">Foto Biodata &amp; Ekspor Permanen</h3>
+            <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.85rem;">
+              Pilih foto biodata Anda agar tampil di Header, Profil, dan Kartu Bagikan WhatsApp. Setelah dipilih, klik <strong>Unduh novri.html Terbaru</strong> agar foto dan semua tulisan baru tertanam permanen di dalam berkas HTML.
+            </p>
+            <div style="display:flex;align-items:center;gap:0.9rem;margin-bottom:1rem;">
+              <img id="studio-photo-preview" class="brand-avatar" style="width:66px;height:66px;" alt="Pratinjau Foto" />
+              <div style="display:flex;flex-direction:column;gap:0.45rem;">
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  Pilih / Ganti Foto Biodata
+                  <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+                </label>
+                <button type="button" class="btn btn-primary btn-sm" onclick="exportStandaloneHTML()">Unduh novri.html Permanen</button>
+              </div>
+            </div>
+            <div class="info-box">
+              <p><strong>Kontak Kontributor Tamu:</strong><br/>Email: <strong>yandinovri77@gmail.com</strong> · Instagram: <strong>@novriiyandi</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 <strong>Novriyandi, S.E., Gr. — e-Learning</strong> · Jambi, Indonesia · Email: yandinovri77@gmail.com · IG: @novriiyandi · <a href="https://website-without-coding-4b1c8c.netlify.app" target="_blank" rel="noopener">Kumpulan e-Book Novriyandi</a>
+  </footer>
+
+  <div id="share-modal" class="modal-backdrop" onclick="if(event.target===this)closeShareModal()">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <h3 style="font-family:var(--font-serif);color:var(--text);">Bagikan ke WhatsApp</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeShareModal()">✕</button>
+      </div>
+      <p style="font-size:0.83rem;color:var(--text-muted);margin-top:0.35rem;">
+        Pratinjau kartu 1200×630 berisi <strong>Foto Biodata</strong> dan <strong>Judul Tulisan</strong> Anda:
+      </p>
+      <canvas id="share-canvas" width="1200" height="630" class="share-canvas-preview"></canvas>
+      <textarea id="share-text-box" class="form-textarea" rows="3" readonly style="margin-bottom:0.8rem;font-size:0.83rem;"></textarea>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-wa" onclick="sendToWhatsApp()">Kirim ke WhatsApp</button>
+        <button type="button" class="btn btn-primary" onclick="downloadShareCard()">Unduh Kartu PNG</button>
+        <button type="button" class="btn btn-outline" onclick="copyShareText()">Salin Teks &amp; Tautan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script id="embedded-data">
+    window.EMBEDDED_PHOTO_DATA = "";
+    window.EMBEDDED_CUSTOM_ESSAYS = [];
+  </script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const memStore = {};
+    const safeStorage = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) { memStore[k] = v; } },
+      remove(k) { try { localStorage.removeItem(k); } catch (e) { delete memStore[k]; } }
+    };
+
+    const PIN_STUDIO = '210321';
+    const KEY_PHOTO = 'novri_photo_v5';
+    const KEY_ESSAYS = 'novri_custom_essays_v5';
+    const KEY_DISC = 'novri_discussions_v5';
+    const KEY_CHAT = 'novri_chat_v5';
+
+    const DEFAULT_AVATAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#382c1e"/><stop offset="100%" stop-color="#8a4b25"/></linearGradient></defs>' +
+      '<rect width="240" height="240" fill="url(#g)"/>' +
+      '<circle cx="120" cy="92" r="40" fill="#f4ecd8" opacity="0.92"/>' +
+      '<path d="M48 214c12-44 42-66 72-66s60 22 72 66z" fill="#f4ecd8" opacity="0.92"/>' +
+      '<text x="120" y="230" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#fbf6e8" font-weight="bold">NOVRIYANDI, S.E., Gr.</text>' +
+      '</svg>'
+    );
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function countWords(paragraphs) {
+      const text = (paragraphs || []).join(' ').replace(/###\s*/g, '').replace(/\*/g, '');
+      const words = text.trim().split(/\s+/).filter(Boolean);
+      return words.length;
+    }
+
+    function readingMeta(paragraphs) {
+      const wc = countWords(paragraphs);
+      const mins = Math.max(3, Math.round(wc / 160));
+      return { wc, label: wc.toLocaleString('id-ID') + ' kata · ' + mins + ' menit baca' };
+    }
+
+    const DEFAULT_ESSAYS = [
+  {
+    "id": "hening-di-tepi-batanghari",
+    "series": "Kisah 01",
+    "title": "Hening di Tepi Batanghari: Belajar Sabar dari Aliran Sungai",
+    "category": "Refleksi",
+    "date": "1 Desember 2026",
+    "quote": "Sungai tidak pernah terburu-buru membuktikan diri kuat; ia hanya terus mengalir sabar hingga batu paling keras pun melunak oleh waktunya.",
+    "paragraphs": [
+      "### Pagi yang Memilih Pelan",
+      "Menjelang pukul enam pagi di tepi Sungai Batanghari, kabut tipis masih menggantung rendah di atas permukaan air yang berwarna kecokelatan. Dari kejauhan, suara mesin perahu ketek terdengar seperti detak jantung kota yang baru mulai terjaga. Aku duduk di bangku semen yang masih dingin oleh embun, memegang buku catatan kecil yang halamannya belum penuh terisi, sementara ponsel kubiarkan terbenam di dasar tas dalam mode senyap. Beberapa bulan terakhir hidupku terasa seperti kendaraan yang dipacu di gigi tinggi pada jalan sempit: jadwal mengajar pagi, tugas pascasarjana di malam hari, dan ratusan pesan yang seolah menuntut jawaban sebelum matahari tergelincir.",
+      "Duduk lima belas menit tanpa membuka layar menghadirkan kejujuran yang jarang muncul di tengah keramaian. Ketika mata hanya mengikuti daun kering yang hanyut mengikuti arus, dadaku yang semula terasa penuh tiba-tiba menemukan ruang bernapas. Dalam psikologi lingkungan, Rachel dan Stephen Kaplan menyebut pengalaman ini sebagai pesona lembut atau soft fascination. Berbeda dari video pendek atau linimasa berita yang menyedot perhatian secara agresif, gerak air dan awan mengundang mata secara halus sehingga korteks prefrontal yang kelelahan menyaring gangguan sepanjang pekan bisa mengendurkan cengkeramannya.",
+      "### Mengapa Tergesa Sering Membuat Kita Tersesat",
+      "Kita hidup di zaman yang memuja kecepatan seolah setiap jeda adalah bentuk kemalasan. Padahal riset sains kognitif menunjukkan bahwa otak yang terus dipaksa berlari tanpa fase diam kehilangan kemampuan menyambungkan makna. Saat kita berhenti memaksa, jaringan otak yang disebut Default Mode Network justru menyala untuk merapikan ingatan, menimbang nilai hidup, dan melahirkan gagasan yang lebih jernih. Sungai di depanku tidak pernah berhenti mengalir, tetapi ia juga tidak pernah panik melompati tikungannya sendiri. Ia tahu betul bahwa air yang memaksa menerjang tanpa arah hanya akan meluap lalu habis sebelum sampai ke muara.",
+      "Aku mengamati bagaimana riak air membelok lembut setiap kali bertemu akar pohon besar di pinggir tebing. Tidak ada benturan keras yang sia-sia; air sekadar mencari celah paling jujur sambil tetap menjaga tujuannya ke hilir. Dalam hidup sehari-hari, betapa sering aku justru membuang separuh tenagaku hanya untuk marah pada hambatan kecil yang tidak bisa kuubah, seperti macet di persimpangan atau jadwal rapat yang bergeser mendadak. Padahal ketenangan batin bukanlah hadiah yang datang setelah seluruh masalah selesai, melainkan cara pandang yang kita pilih justru ketika arus kehidupan sedang keruh.",
+      "Seorang tukang perahu tua yang sedari tadi menambatkan tali di pinggir dermaga menoleh ke arahku sambil tersenyum tipis. Ia mengambil gayung plastik, menimba sedikit air yang merembes di dasar perahunya, lalu membuangnya pelan ke sungai. Gerakannya sama sekali tidak tergesa, namun dalam tiga menit dasar perahu itu kembali kering. Aku bertanya setengah bergurau mengapa ia tidak menggunakan pompa kecil agar lebih cepat. Ia tertawa pendek sambil menjawab bahwa perahu kayu butuh didengarkan bunyinya setiap pagi; kalau terlalu cepat, ia tidak akan tahu papan mana yang mulai renggang sebelum terlanjur bocor di tengah arus deras.",
+      "### Papan yang Renggang Sebelum Tengah Arus",
+      "Kalimat sederhana itu menghantam tepat di ulu hatiku. Berapa banyak keputusan penting dalam hidupku yang terlanjur bocor di tengah jalan bukan karena aku kurang pintar, melainkan karena aku terlalu tergesa sehingga tidak sempat mendengar papan batinku sendiri yang mulai renggang? Saat aku berdiri merapikan kerah kemeja dan bersiap melangkah menuju sekolah, matahari pagi pecah di balik pepohonan seberang sungai, memantulkan garis emas panjang di atas air. Untuk pertama kalinya setelah berbulan-bulan, aku tidak melangkah masuk ke hari baru dengan perasaan dikejar waktu. Aku tahu pagi ini di balik pintu kelas ada dua puluh delapan anak yang membawa arus cerita mereka sendiri, dan papan pertama yang harus kudengarkan sebelum membuka buku pelajaran adalah detak hati mereka."
+    ]
+  },
+  {
+    "id": "mendidik-dengan-hati",
+    "series": "Kisah 02",
+    "title": "Mendidik dengan Hati: Menghidupkan Kelas Sebelum Mengisi Kepala",
+    "category": "Pendidikan",
+    "date": "3 Desember 2026",
+    "quote": "Anak-anak jarang mengingat seluruh rumus yang kita tulis di papan, tetapi mereka membawa seumur hidup bagaimana perasaannya saat duduk di dalam kelas kita.",
+    "paragraphs": [
+      "### Pintu Kelas Setelah Embun Batanghari",
+      "Tujuh belas menit setelah meninggalkan tepi Sungai Batanghari, langkahku tiba di koridor sekolah dasar yang sudah riuh oleh bunyi sepatu dan tawa anak-anak. Bel masuk berbunyi nyaring seperti aba-aba perlombaan. Biasanya, begitu pintu kelas kubuka, tanganku langsung meraih spidol dan menulis tujuan pembelajaran di papan tulis agar target kurikulum tidak tertinggal. Namun pagi itu kalimat tukang perahu tua masih terngiang pelan di telingaku. Alih-alih langsung membuka halaman empat puluh, aku menaruh buku di atas meja, menarik kursi sedikit lebih dekat ke barisan depan, lalu memandangi wajah dua puluh delapan muridku satu per satu.",
+      "Di balik seragam yang tampak sama rapi itu, ternyata tidak semua anak tiba dengan pagi yang ringan. Di bangku barisan kedua dekat jendela, Farhan duduk menunduk sambil meremas ujung pensil kayunya hingga buku jarinya memutih. Biasanya ia anak paling cepat mengacungkan tangan saat diminta bercerita, tetapi pagi ini matanya sembap dan bahunya kaku. Jika aku langsung memanggilnya maju mengerjakan soal di papan tulis, mungkin aku akan mengira ia sedang malas atau tidak menyimak pelajaran.",
+      "### Ketika Amigdala Menutup Pintu Nalar",
+      "Dalam neurosains pendidikan, emosi bukan sekadar hiasan di luar urusan akademik, melainkan sakelar utama yang menentukan apakah otak bersedia belajar atau tidak. Ketika seorang anak merasa cemas, takut dimarahi, atau membawa luka kecil dari rumah, sistem limbik dan amigdala mengaktifkan mode perlindungan diri. Dalam kondisi siaga seperti itu, pasokan energi kognitif menuju korteks prefrontal yang mengurus memori kerja dan penalaran menyempit tajam. Anak yang sebenarnya cerdas bisa mendadak membeku hanya karena nada suara orang dewasa terdengar keras atau tidak sabar.",
+      "Psikolog pendidikan menyebut pendekatan guru yang tetap menjaga standar tinggi sekaligus hangat sebagai warm demanding. Mendidik dengan hati sama sekali tidak berarti membiarkan kelas kacau tanpa aturan. Justru sebaliknya, rasa aman emosional adalah fondasi yang membuat anak berani mencoba, berani salah, dan bersedia memperbaiki pekerjaannya tanpa merasa harga dirinya runtuh. Lima menit pertama sebelum pelajaran dimulai kupakai untuk menyapa mereka dengan tenang, menanyakan satu hal kecil yang mereka syukuri pagi ini, sambil mendekati meja Farhan pelan-pelan.",
+      "Suasana kelas yang semula riuh berubah menjadi teduh. Seorang siswi di barisan depan bercerita dengan mata berbinar bahwa kucingnya baru melahirkan tadi malam, disambut tawa hangat teman-temannya. Dalam sosiologi ruang kelas, jeda emosional semacam ini membangun rasa memiliki atau sense of belonging yang membuat setiap murid merasa dilihat sebagai manusia utuh, bukan sekadar nomor absen yang harus mengejar nilai ketuntasan minimal. Ketika seorang anak yakin bahwa gurunya memihak pada pertumbuhannya, ketakutan terhadap soal-soal sulit ikut meluruh separuhnya bahkan sebelum papan tulis mulai terisi.",
+      "### Catatan Kecil di Balik Ujung Pensil",
+      "Aku berjongkok sejajar dengan matanya agar tidak berbicara dari posisi menara yang mengintimidasi, lalu berbisik pelan menanyakan apakah paginya sedang berat. Bibir Farhan sempat bergetar sebelum ia mengaku pelan bahwa semalam neneknya masuk rumah sakit dan ia takut tidak bisa fokus mengerjakan latihan hari ini. Aku tidak memberinya ceramah panjang; aku hanya menepuk bahunya lembut, mendoakan kesembuhan neneknya bersama-sama di dalam hati, dan mengatakan bahwa hari ini ia boleh mengerjakan soal pelan-pelan sesuai tenaganya. Dua puluh menit kemudian, sebuah keajaiban kecil terjadi di depan mataku: bahu Farhan melunak, pensilnya kembali bergerak tenang, dan ketika jam istirahat tiba ia menyelipkan secarik kertas sobekan di ujung mejaku yang bertuliskan terima kasih karena tidak memarahinya pagi ini. Di detik aku melipat kertas kecil itu ke dalam saku kemeja, aku sadar sepenuhnya bahwa sebelum satu kata pun ilmu masuk ke kepala anak, akhlak dan kelembutan orang dewasalah yang lebih dahulu mengetuk pintu jiwanya."
+    ]
+  },
+  {
+    "id": "pendidikan-karakter-dan-akhlak",
+    "series": "Kisah 03",
+    "title": "Pendidikan Karakter dan Akhlak: Menanam Akar di Tengah Angin Zaman",
+    "category": "Pendidikan",
+    "date": "5 Desember 2026",
+    "quote": "Akhlak tidak tumbuh dari seberapa sering ia dihafalkan di soal pilihan ganda, melainkan dari seberapa jujur ia disaksikan anak-anak dalam perilaku orang dewasa di sekitarnya.",
+    "paragraphs": [
+      "### Kertas Kecil yang Menguji Integritas",
+      "Kertas terima kasih dari Farhan masih tersimpan rapi di saku kemejaku ketika jam pelajaran keempat dimulai. Siang itu kami mengadakan kuis singkat di kelas. Di tengah suasana hening yang hanya diisi suara gesekan pensil, tiba-tiba terdengar suara bisikan pelan dari pojok belakang. Seorang siswa tampak melirik buku catatan yang belum sepenuhnya masuk ke dalam laci meja. Tanganku hampir saja terangkat untuk menegurnya keras di depan teman-temannya, tetapi aku menahan napas dua detik. Aku teringat bahwa anak-anak hidup di zaman ketika kecepatan dan angka sempurna sering dipuja jauh melampaui kejujuran proses.",
+      "Kita sedang berada di era yang sangat piawai memproduksi kecerdasan teknis. Informasi tersedia dalam sekejap mata dan aplikasi mampu menyelesaikan hitungan rumit sebelum pensil menyentuh kertas. Namun kecerdasan tanpa kompas moral ibarat kapal bermesin kuat yang kehilangan kemudi. Dalam tradisi keilmuan klasik, adab selalu mendahului ilmu. Pemikir pendidikan karakter Thomas Lickona menjelaskan bahwa karakter yang utuh tidak pernah cukup berhenti pada pengetahuan moral semata. Anak bisa memperoleh nilai seratus pada soal pilihan ganda tentang arti jujur, tetapi tetap menyontek jika perasaan moral dan pembiasaan tindakannya tidak dirawat di ruang nyata.",
+      "### Cermin yang Lebih Kuat dari Ceramah",
+      "Penelitian psikologi perkembangan tentang pembelajaran observasional yang dipelopori Albert Bandura membuktikan bahwa anak-anak jauh lebih banyak meniru apa yang mereka lihat daripada apa yang mereka dengar. Mereka merekam cara kita berbicara kepada petugas kebersihan di halaman sekolah, cara kita menepati janji kecil, dan sikap kita ketika melakukan kekeliruan sendiri. Jika guru langsung marah sambil mempermalukan siswa di depan kelas, anak hanya belajar satu hal: jangan sampai ketahuan lagi besok. Ia tidak sedang belajar mencintai kejujuran.",
+      "Siang itu aku memilih berjalan tenang melewati lorong bangku, menutup laci meja tersebut pelan tanpa menyebut nama siapa pun, lalu setelah kuis selesai aku mengajak seluruh kelas duduk melingkar lima menit. Aku bercerita jujur bahwa seminggu sebelumnya aku sendiri pernah keliru menghitung nilai seorang murid, lalu segera memperbaikinya dan meminta maaf di depan kelas. Aku bertanya kepada mereka, mana yang lebih membuat dada lega saat pulang ke rumah: angka seratus yang diam-diam mencuri, atau angka tujuh puluh lima yang lahir dari keringat kepala sendiri?",
+      "Beberapa anak saling pandang sebelum menjawab dengan suara lirih bahwa nilai yang didapat dari usaha sendiri jauh lebih menenangkan saat ditunjukkan kepada orang tua di rumah. Dalam studi perkembangan moral, percakapan terbuka tanpa penghakiman seperti ini melatih suara hati internal agar bekerja meski tidak ada pengawas yang berdiri di samping meja. Pendidikan karakter sejati memang tidak pernah instan seperti mencetak lembar jawaban; ia mirip menanam akar pohon jati yang selama bertahun-tahun tumbuh diam-diam ke dalam tanah sebelum sanggup menahan angin kencang zaman.",
+      "### Ketukan Sunyi di Pintu Ruang Guru",
+      "Kelas sempat terdiam lama hingga bel pulang berbunyi. Aku mengira percakapan singkat itu hanya berlalu seperti angin siang. Namun sepuluh menit setelah koridor sekolah sepi, terdengar ketukan pelan di pintu ruang guru. Anak dari pojok belakang tadi berdiri memegang lembar kuisnya dengan mata yang sedikit merah namun tegak menatapku. Dengan suara bergetar ia mengaku sempat melihat satu rumus di awal kuis dan meminta izin mengulang soal itu dengan lembar kosong meski nilainya nanti lebih kecil. Saat aku menyerahkan lembar baru dengan senyum bangga yang tulus, dadaku terasa hangat luar biasa. Di situlah aku menyaksikan bagaimana akar akhlak bekerja: ia tidak tumbuh dari suara keras yang menakutkan, melainkan dari keberanian orang dewasa menjaga martabat anak sambil memberi contoh kejujuran. Sore itu aku pulang melewati pasar tradisional dengan pikiran yang masih kagum, tanpa tahu bahwa di lapak buah pinggir jalan sebuah pelajaran baru tentang angka kehidupan sedang menungguku."
+    ]
+  },
+  {
+    "id": "numerasi-bukan-sekadar-berhitung",
+    "series": "Kisah 04",
+    "title": "Numerasi Bukan Sekadar Berhitung: Membaca Dunia dengan Nalar Angka",
+    "category": "Literasi & Numerasi",
+    "date": "7 Desember 2026",
+    "quote": "Berhitung melatih tangan menemukan jawaban di kertas; numerasi melatih akal mengambil keputusan yang jernih di tengah kehidupan nyata.",
+    "paragraphs": [
+      "### Pelajaran Matematika di Lapak Jeruk",
+      "Selepas asar, aku singgah di pasar kecil dekat simpang rumah untuk membeli sekilo jeruk dan beberapa ikat sayur. Di sebelahku berdiri seorang ibu muda bersama anak laki-lakinya yang kira-kira sebaya dengan murid kelas lima di sekolahku. Di depan mereka terpajang dua papan promo toko sebelah yang mencolok: satu menawarkan potongan lima puluh persen ditambah dua puluh persen, sementara toko lain menawarkan harga langsung yang tampak sedikit lebih tinggi di pandangan pertama. Anak itu langsung menarik lengan ibunya penuh semangat sambil berkata bahwa potongan pertama berarti tujuh puluh persen.",
+      "Ibunya tersenyum lalu mengajak anaknya menghitung pelan dengan uang kertas sungguhan di telapak tangan. Jika harga awal seratus ribu dipotong separuh tinggal lima puluh ribu, lalu dipotong dua puluh persen lagi tinggal empat puluh ribu—artinya total potongan sebenarnya enam puluh persen, bukan tujuh puluh persen. Mata anak itu membulat seketika. Dalam kurang dari dua menit di tepi lapak jeruk, ia baru saja memahami konsep persentase bertingkat jauh lebih dalam daripada sepuluh lembar soal latihan yang dikerjakan sambil mengantuk di kelas.",
+      "### Mengapa Banyak Orang Trauma dengan Angka",
+      "Pemandangan sederhana itu mengingatkanku pada kegelisahan yang sering kudengar dari banyak orang dewasa. Mengapa matematika kerap menjadi pelajaran yang paling membuat jantung berdebar? Jawabannya jarang terletak pada ketiadaan bakat logika, melainkan karena angka terlalu sering diperkenalkan sebagai hafalan prosedur mati yang terputus dari pengalaman hidup. Di sinilah kita perlu membedakan secara jernih antara berhitung mekanis dan numerasi. Numerasi adalah kemampuan menafsirkan, menaksir, dan menggunakan nalar angka untuk mengambil keputusan yang sehat di tengah kehidupan sehari-hari.",
+      "Dalam psikologi kognitif pembelajaran matematika, para peneliti menekankan pentingnya kepekaan bilangan atau number sense. Anak yang dilatih menaksir terlebih dahulu sebelum menghitung tepat akan langsung merasa ada yang janggal ketika kalkulatornya menampilkan angka yang tidak masuk akal. Demikian pula ketika anak diajak melihat bahwa ada banyak jalan sah menuju jawaban yang sama—seperti memecah perkalian delapan belas kali lima menjadi sepuluh kali lima ditambah delapan kali lima, atau dua puluh kali lima dikurangi dua kali lima—otak mereka membangun kelenturan bernalar, bukan ketakutan pada satu rumus kaku.",
+      "Ketika aku berdiri menunggu kembalian jeruk, aku menyadari betapa sering warga biasa terjebak pinjaman berbunga mencekik atau tawaran investasi bodong bukan karena mereka tidak bisa menjumlahkan angka, melainkan karena nalar numerasi kritis mereka tidak pernah diajak berdialog dengan realitas. Sekolah seharusnya menjadi ruang aman tempat anak berani bertanya mengapa sebuah rumus bekerja, bukan sekadar pabrik penyalin angka yang panik saat susunan soal sedikit diubah.",
+      "### Kembali ke Kelas dengan Kantong Belanja",
+      "Keesokan paginya aku sengaja membawa dua struk belanja asli dan beberapa kemasan makanan dengan takaran berat berbeda ke dalam kelas. Wajah anak-anak yang biasanya langsung muram saat mendengar kata pecahan berubah menjadi riuh penuh rasa ingin tahu. Di tengah diskusi, seorang murid yang selama ini selalu mendapat nilai merah di ulangan harian tiba-tiba mengangkat tangan dan menemukan bahwa kemasan kecil yang kelihatan murah justru jauh lebih mahal per seratus gramnya dibandingkan kemasan sedang. Seluruh kelas bertepuk tangan dan untuk pertama kalinya semester ini, mata anak itu berbinar karena merasa dirinya pandai berpikir. Saat bel berbunyi dan ia bertanya apakah besok kami bisa membaca grafik berita tentang curah hujan di koran, aku sadar bahwa nalar angka yang tajam selalu membutuhkan satu saudara kembar yang sama pentingnya: kemampuan membaca teks dan informasi dengan tenang di era yang serba cepat."
+    ]
+  },
+  {
+    "id": "literasi-mendalam-era-guliran-cepat",
+    "series": "Kisah 05",
+    "title": "Literasi Mendalam di Era Guliran Cepat",
+    "category": "Literasi & Numerasi",
+    "date": "9 Desember 2026",
+    "quote": "Kita tidak pernah kekurangan bacaan hari ini; yang semakin langka adalah kesabaran untuk tinggal cukup lama di dalam satu paragraf hingga maknanya benar-benar mengendap.",
+    "paragraphs": [
+      "### Tiga Detik yang Mengalahkan Tiga Halaman",
+      "Permintaan muridku tentang grafik berita di koran membuatku membawa potongan artikel cetak keesokan harinya. Namun sebelum pelajaran dimulai, aku mengamati kebiasaan yang juga sering kulakukan sendiri di ruang tunggu: ibu jari menggeser layar ponsel dengan ritme hampir otomatis setiap tiga detik. Secara statistik, manusia hari ini mungkin membaca lebih banyak kata dibandingkan generasi mana pun dalam sejarah melalui takarir singkat, pesan grup, dan judul berita. Ironisnya, semakin banyak teks yang melintas di depan mata, semakin mudah pula kita terpancing emosi oleh satu potongan kalimat yang belum selesai dibaca.",
+      "Peneliti neurosains membaca Maryanne Wolf memperingatkan bahwa otak pembaca manusia bersifat plastis—ia menyesuaikan sirkuit sarafnya dengan medium yang paling sering kita gunakan. Ketika sehari-hari kita melatih otak melakukan pemindaian cepat atau skimming di layar yang penuh tautan dan notifikasi, stamina kita untuk melakukan membaca mendalam atau deep reading perlahan menyusut. Padahal membaca mendalam bukanlah sekadar mengeja huruf menjadi bunyi. Di dalam proses membaca yang pelan dan utuh, otak mengaktifkan empati, menimbang bukti, menghubungkan gagasan baru dengan ingatan lama, dan mengenali kerumitan yang tidak pernah muat dalam judul sensasional.",
+      "### Menjadi Pembaca yang Merdeka dari Keramaian",
+      "Saat potongan berita cetak itu kubagikan di kelas, hal pertama yang kutanyakan bukanlah siapa tokoh utama dalam teks tersebut, melainkan dua pertanyaan sederhana: fakta apa yang benar-benar ditulis, dan kesimpulan tergesa apa yang mungkin muncul jika kita hanya membaca judulnya? Suasana kelas menjadi seru ketika anak-anak menyadari betapa judul yang tampak menakutkan ternyata berisi imbauan cuaca biasa di paragraf ketiga. Dari situlah mereka mulai memahami bahwa literasi bukan sekadar mampu membaca lancar, melainkan keberanian menahan jempol dan lidah sampai kita sungguh mengerti duduk perkaranya.",
+      "Kebiasaan ini juga kutularkan ke ruang kecil di rumah sendiri. Setiap malam selepas magrib, selama dua puluh menit ponsel kutaruh di ruangan lain dan aku membuka buku cetak atau catatan panjang. Pada hari-hari pertama, tanganku sempat terasa gatal ingin memeriksa pesan masuk, tanda nyata betapa kuatnya kebiasaan dopamin instan menuntut rangsangan baru. Namun memasuki pekan kedua, keheningan di dalam paragraf terasa seperti pulang ke rumah yang lama tidak dikunjungi. Pikiran yang tadinya melompat-lompat seperti belalang mulai sanggup duduk tenang menuntaskan satu bab utuh.",
+      "Membaca dengan pelan juga diam-diam mengubah caraku mendengarkan orang lain berbicara. Ketika kita terlatih tidak memotong kalimat di halaman buku sebelum selesai, kita juga lebih sabar mendengar lawan bicara menuntaskan gagasannya tanpa buru-buru menyiapkan sanggahan di kepala. Di tengah masyarakat yang gemar menghakimi lewat potongan video lima belas detik, kesabaran membaca hingga tuntas sesungguhnya adalah bentuk kasih sayang sosial yang paling nyata.",
+      "### Kalimat yang Menyelamatkan Satu Percakapan",
+      "Ujian nyata dari latihan literasi mendalam itu datang di grup warga lingkungan kami pada malam Jumat. Seseorang meneruskan potongan kabar yang membuat suasana grup langsung panas dan saling menyalahkan hanya dalam lima menit. Alih-alih ikut terbawa arus, aku meluangkan waktu tiga menit memeriksa sumber utuhnya hingga paragraf terakhir, lalu menuliskan ringkasan dua kalimat yang tenang beserta tautan data resminya. Seketika ketegangan di grup mereda dan beberapa tetangga mengucapkan terima kasih karena hampir saja membagikan informasi keliru. Malam itu aku menutup lampu kamar dengan satu keyakinan jernih: membaca dengan sabar bukan hanya urusan nilai bahasa di sekolah, melainkan cara kita menjaga kewarasan dan keadilan di tengah masyarakat—termasuk dalam pilihan-pilihan ekonomi sederhana di meja makan kita sendiri."
+    ]
+  },
+  {
+    "id": "catatan-ekonomi-syariah-keseharian",
+    "series": "Kisah 06",
+    "title": "Ekonomi Syariah di Meja Makan: Keadilan yang Dimulai dari Pilihan Harian",
+    "category": "Cerpen & Ekonomi",
+    "date": "11 Desember 2026",
+    "quote": "Ekonomi syariah bukan hanya istilah besar di ruang seminar perbankan; ia hidup setiap kali kita bertransaksi dengan jujur, adil, dan tidak membiarkan harta berhenti berputar pada segelintir tangan.",
+    "paragraphs": [
+      "### Ketika Istilah Besar Turun ke Dapur",
+      "Sabtu pagi setelah suasana grup warga kembali tenang, aku duduk di meja makan ditemani secangkir teh hangat dan catatan kuliah pascasarjana yang terbuka separuh. Sering kali ketika orang mendengar istilah ekonomi syariah, bayangan yang langsung melintas adalah gedung perbankan modern, deretan akad berbahasa Arab yang terasa jauh, atau grafik indeks saham yang rumit. Padahal sebagai seseorang yang pernah belajar ekonomi Islam di bangku kuliah lalu kini melihat denyut kehidupan nyata setiap hari, aku semakin yakin bahwa ruh terdalam ekonomi syariah justru berdetak paling jujur di meja makan dan dompet harian kita.",
+      "Pagi itu penjual sayur langganan lewat di depan pagar. Saat menimbang sekilo kentang, ia langsung mengambil satu buah yang bagian bawahnya sedikit memar lalu menggantinya dengan yang segar tanpa diminta. Ia tersenyum sambil berkata bahwa rezeki yang paling lama membuat hati tenang adalah uang yang masuk tanpa menyisakan rasa kecewa di pihak pembeli. Dalam ilmu ekonomi kelembagaan modern, apa yang baru saja dilakukan pedagang sederhana itu adalah pembangunan modal sosial tertinggi yang disebut kepercayaan atau trust. Ketika ketidakpastian dan kecurangan ditekan, biaya transaksi turun, pelanggan kembali dengan sukarela, dan pasar kecil menjadi tempat yang menyejukkan bagi semua pihak.",
+      "### Cukup sebagai Bentuk Kemerdekaan Finansial",
+      "Prinsip kedua yang paling terasa di rumah tangga modern adalah keberanian membedakan kebutuhan dari sekadar gengsi. Psikologi ekonomi mengenal fenomena adaptasi hedonis: rasa senang setelah membeli barang demi pengakuan sosial menguap dalam hitungan hari, menyisakan cicilan panjang yang menggerogoti ketenangan pikiran setiap akhir bulan. Dalam etika ekonomi Islam, sikap qanaah atau merasa cukup bukanlah kemalasan mencari nafkah, melainkan kecerdasan emosional agar penghasilan kita tidak bocor membiayai sorotan mata orang lain.",
+      "Ketika pengeluaran keluarga terjaga dalam batas yang sehat, kita selalu memiliki ruang untuk menyalurkan kepedulian sosial melalui zakat, infak, dan sedekah. Di kota ini aku sering melihat bagaimana dana kecil yang dikumpulkan secara jujur dan dikelola secara amanah mampu menyambung biaya sekolah anak yatim atau membantu modal gerobak pedagang kecil agar kembali berdiri. Harta yang bergerak membantu sesama menciptakan efek berantai yang jauh lebih menghangatkan dibanding tumpukan angka yang berhenti di satu rekening semata.",
+      "Prinsip berbagi ini juga melatih kesehatan psikologis kita sendiri. Penelitian psikolog Elizabeth Dunn menunjukkan bahwa membelanjakan sebagian uang untuk membantu orang lain menghasilkan lonjakan kebahagiaan yang lebih tahan lama dibandingkan membelanjakan jumlah yang sama untuk kesenangan konsumtif semata. Ternyata ajaran klasik tentang keberkahan harta dan temuan sains perilaku modern bertemu di muara yang sama: uang menjadi hamba yang baik ketika diarahkan oleh nurani, dan menjadi tuan yang kejam ketika dibiarkan memerintah rasa takut serta keserakahan kita.",
+      "### Dua Lembar Catatan Sebelum Malam Minggu",
+      "Menjelang sore, aku merapikan buku kas kecil keluarga berdampingan dengan catatan kuliah Ekonometrika Lanjutan yang ujian akhirnya akan berlangsung beberapa jam lagi. Aku menatap dua jenis angka di hadapanku: angka belanja dapur yang sederhana dan angka produk domestik regional bruto sepuluh provinsi di Sumatera yang sebentar lagi harus kupetakan lewat model regresi. Tiba-tiba sebuah kesadaran menyambungkan keduanya dengan begitu terang: baik dalam skala rumah tangga maupun skala provinsi, angka tidak pernah berdiri di ruang hampa tanpa kejujuran dan karakter pemiliknya. Ketika gerimis tipis mulai turun di luar jendela, aku mengemasi laptop, memakai jaket, dan melangkah menuju warung kopi langganan tempat Bang Udin sudah menunggu untuk menghadapi ujian akhir Ekonometrika malam ini."
+    ]
+  },
+  {
+    "id": "intercept-milik-setiap-provinsi",
+    "series": "Kisah 07",
+    "title": "Intercept Milik Setiap Provinsi",
+    "category": "Cerpen & Ekonomi",
+    "date": "13 Desember 2026",
+    "quote": "Setiap manusia berangkat dari titik nol yang berbeda. Ukuran yang adil hanya satu: seberapa jauh kita bergerak dari titik nol kita sendiri.",
+    "paragraphs": [
+      "### Sabtu malam di warung kopi",
+      "Ujian akhir Ekonometrika Lanjutan baru saja selesai dan jawabannya sudah terkirim. Sekarang hampir pukul delapan, kopiku sudah dingin sejak tadi, tapi layar laptop belum kututup. Soal kelima masih terbayang: output Eviews yang harus kutafsirkan sendiri, dan hasilnya bikin aku menahan senyum. Sepuluh provinsi di Sumatera, empat tahun dari 2020 sampai 2023, jadi totalnya empat puluh observasi. PDRB kuletakkan di sisi kiri. Di sisi kanan ada belanja modal, dana bagi hasil, dan pendapatan asli daerah. Semua koefisien tampak waras dan tandanya sesuai teori.",
+      "Bang Udin, teman sekelasku di Magister yang sehari-hari duduk bareng di Room 10 Lantai 4, melongok dari balik gelasnya. Ia juga baru selesai mengerjakan soal yang sama.",
+      "“Bagus kan? Tinggal tunggu nilai.”",
+      "“Justru itu yang aku curigai,” jawabku. “Terlalu rapi.”",
+      "### Garis start yang dianggap sama",
+      "Yang kupakai tadi namanya pooled OLS. Cara kerjanya sederhana: semua provinsi dilempar ke satu adonan, lalu dihitung seolah-olah mereka berangkat dari garis start yang sama. Satu intercept untuk semuanya. Kalau dipikir dengan kepala dingin, itu aneh. Riau berdiri di atas minyak. Sumatera Selatan punya batu bara dan gas. Bengkulu punya jalan ceritanya sendiri. Dan Jambi, tempat aku duduk sekarang, punya campuran yang jarang dimiliki daerah lain.",
+      "Bang Udin mengernyit. “Tunggu dulu, intercept itu sebenarnya apa? Aku selalu melewatkan bagian itu.”",
+      "“Dalam ekonometrika, intercept adalah nilai rata-rata variabel terikat ketika semua variabel bebas bernilai nol. Di persamaan regresi ia ditulis α, konstanta di awal sebelum koefisien-koefisien lainnya. Regresi biasa hanya punya satu α. Di data panel, setiap provinsi boleh punya α sendiri, ditulis αi, yang menampung semua ciri khas provinsi i yang menetap sepanjang waktu dan tidak masuk sebagai variabel.”",
+      "“Jadi semacam titik berangkat?”",
+      "“Betul. Koefisien yang lain menjelaskan seberapa jauh PDRB bergerak dari titik itu. Kondisi semua variabel bernilai nol memang jarang terjadi di dunia nyata, jadi intercept lebih berguna sebagai titik acuan daripada ditafsirkan sendirian.”",
+      "Ada satu hal yang kutakutkan. Setiap provinsi membawa sesuatu yang menempel padanya dan tidak pernah tercatat di datasetku, semacam watak daerah yang nyaris tidak berubah dari tahun ke tahun. Kalau watak itu berkaitan dengan dana bagi hasil, dan masuk akal kalau iya, sebab dana bagi hasil memang lahir dari kekayaan alam, maka OLS akan mengakui pengaruh yang sebenarnya bukan milik dana itu. Hasilnya bias, dan aku tidak akan pernah tahu.",
+      "“Jadi cara ngeceknya gimana?” tanya Bang Udin.",
+      "“Uji Chow. Hipotesis awalnya: semua intercept sama.”",
+      "Hasilnya keluar. Probabilitas F sebesar 0,0284, di bawah 0,05. Hipotesis itu runtuh. Provinsi-provinsi ini memang berbeda sejak dari sananya, dan modelku harus mengakui itu.",
+      "### Dua pilihan, satu penentu",
+      "Setelah itu muncul dua jalan: fixed effect atau random effect. Random effect lebih hemat dan efisien, tapi ia menuntut satu syarat yang berat di ekonomi regional: karakter tak teramati suatu daerah tidak boleh berhubungan dengan variabel penjelasnya. Padahal, ya itu tadi, mana mungkin dana bagi hasil tidak ada hubungannya dengan kekayaan alam?",
+      "Uji Hausman jadi hakim. Statistik chi-kuadratnya 22,55 dengan probabilitas 0,0002. Random effect tersingkir. Fixed effect yang dipakai. Ada satu peringatan kecil di output: variansi efek acak yang diestimasi bernilai nol, artinya random effect di sini praktis sama saja dengan pooled OLS. Itu patut dicatat.",
+      "Tentu ada harganya. Fixed effect hanya melihat perubahan di dalam tiap provinsi dari tahun ke tahun, bukan perbandingan antarprovinsi. Sumber daya alam Riau tidak masuk sebagai variabel, tetapi pengaruhnya dititipkan di intercept provinsi itu. Di hasilku, intercept tertinggi dimiliki Bengkulu dan yang terendah Sumatera Selatan, di angka −52,33. Bang Udin langsung menyeringai. “Berarti Sumsel lemah?”",
+      "“Bukan begitu. Angka itu cuma bilang provinsi ini punya karakter yang tidak kutangkap, dan modelku sengaja tidak mau menebak namanya.”",
+      "### Di mana Jambi berdiri",
+      "Bang Udin menunjuk layarku. “Terus Jambi gimana?”",
+      "Pertanyaan bagus, dan jawabannya perlu hati-hati. Model ini tidak mengukur kelebihan Jambi satu per satu. Semuanya terlipat di dalam intercept. Tapi kalau aku bayangkan apa saja isi lipatan itu, daftarnya panjang. Jambi punya kebun sawit dan karet yang luas, batu bara, dan migas sekaligus, jadi ekonominya tidak bergantung pada satu komoditas saja, meski semuanya tetap komoditas yang harganya bisa naik turun. Letaknya di tengah Sumatera, berbatasan dengan Riau, Sumatera Barat, Bengkulu, dan Sumatera Selatan, dengan Sungai Batanghari yang sudah lama jadi jalur kehidupan. Ada Kerinci Seblat yang hijau, dan Candi Muaro Jambi yang usianya jauh lebih tua dari kebanyakan kota modern. Semua itu bekerja pelan-pelan dari tahun ke tahun, dan tidak ada satu pun kolom di datasetku yang mencatatnya.",
+      "Angkanya sendiri sebenarnya cukup bicara. Intercept Jambi di output sebesar −7,72, urutan kelima dari sepuluh provinsi. Itu jauh di atas Riau (−39,18) dan Sumatera Selatan (−52,33), walau masih di bawah Bengkulu (2,81). Efek tetap Jambi +7,18, artinya setelah semua variabel di model diperhitungkan, Jambi masih berada di atas rata-rata kesepuluh provinsi. Tentu angka ini hanya penanda ada karakter tak teramati yang bekerja, bukan nilai dari kelebihan tertentu.",
+      "“Jadi kekuatan Jambi nggak kelihatan di angka?” kata Bang Udin.",
+      "“Kelihatan, tapi lewat bayangannya. Di intercept.”",
+      "### Menginterogasi model",
+      "Model sudah dipilih, tapi pekerjaan belum selesai. Aku masih harus menanyai asumsinya satu per satu. Ragam galat ternyata tidak seragam antarprovinsi: koefisien DBHBP dan DBHP signifikan di uji heteroskedastisitas. Obatnya, estimasi ulang dengan cross-section weights. Durbin-Watson menunjukkan 2,3479, jatuh di daerah ragu-ragu. Dengan T hanya empat tahun, aku memang tidak ingin terlalu menggantungkan diri pada uji yang butuh deret waktu panjang.",
+      "Kalau suatu hari panelku lebih lebar, yang harus kuperiksa adalah ketergantungan antarprovinsi. Tetangga sering kena guncangan yang sama, misalnya harga komoditas yang tiba-tiba anjlok. Pada saat itu standard error Driscoll-Kraay dan uji Pesaran CD baru berguna.",
+      "Hasil akhirnya, setiap kenaikan satu satuan DBHBP diikuti kenaikan PDRB sebesar 0,0201 satuan, dan setiap kenaikan satu satuan DBHP diikuti 0,0263. Uji F signifikan dengan probabilitas 0,047, dan R2 sebesar 0,5177, artinya sekitar 52 persen variasi PDRB terjelaskan oleh variabel di model.",
+      "Bang Udin menutup laptopku pelan-pelan. “Jadi intinya apa, buat orang yang nggak ngerti statistik?”",
+      "### Kesimpulan untuk pembaca umum",
+      "Setiap daerah punya titik awal yang berbeda, jadi membandingkan Riau dengan Bengkulu mentah-mentah kurang adil. Lebih jujur kalau satu daerah dibandingkan dengan dirinya sendiri dari tahun ke tahun.",
+      "Dana bagi hasil, baik yang berasal dari pajak maupun bukan pajak, ikut mendorong ekonomi. Tambahannya kecil per satuan, tetapi nyata.",
+      "Modelnya baru menjelaskan separuh cerita. Sekitar 52 persen variasi PDRB terjelaskan, sisanya ditentukan hal lain seperti harga komoditas, kualitas infrastruktur, dan kebijakan daerah.",
+      "Bagi Jambi, intercept di urutan kelima dari sepuluh provinsi dan kelebihannya ada pada keragaman sumber ekonomi, sehingga tidak bergantung pada satu komoditas, walau semuanya masih komoditas yang harganya naik turun. Tantangannya memastikan dana yang masuk berubah menjadi jalan, sekolah, dan fasilitas yang bertahan lama, bukan habis sekali pakai.",
+      "Hasil ini gambaran awal dan bukan vonis, karena datanya hanya sepuluh provinsi selama empat tahun.",
+      "Dan mungkin ini pelajaran yang paling pribadi dari seluruh angka tadi: setiap manusia berangkat dari titik nol yang berbeda. Ada yang lahir di tanah yang subur, ada yang harus menanam di sela batu, dan tak seorang pun memilih titik itu sendiri. Karena itu membandingkan hidup kita dengan hidup orang lain, terutama soal harta, jabatan, dan segala yang duniawi, sama kelirunya dengan menjajarkan intercept Riau dan Bengkulu tanpa tahu dari mana masing-masing mulai melangkah. Ukuran yang adil hanya satu: seberapa jauh kita bergerak dari titik nol kita sendiri.",
+      "Aku menulis cerita ini sesudah ujian selesai, ketika jawaban sudah tidak bisa diubah lagi dan yang tersisa tinggal rasa penasaran: bagaimana dosen akan membaca tafsirku tentang intercept?"
+    ]
+  },
+  {
+    "id": "catatan-ruang-kelas-life-skill",
+    "series": "Kisah 08",
+    "title": "Keterampilan Hidup di Sekolah Dasar: Pelajaran yang Tidak Masuk Lembar Ujian",
+    "category": "Pendidikan",
+    "date": "15 Desember 2026",
+    "quote": "Nilai rapor mengantarkan anak melewati gerbang sekolah, tetapi kemandirian, empati, dan ketangguhan yang akan menemani mereka melewati gerbang kehidupan.",
+    "paragraphs": [
+      "### Dari Titik Nol Provinsi ke Halaman Sekolah",
+      "Senin pagi setelah malam ujian ekonometrika itu, gagasan tentang titik nol yang berbeda ikut terbawa hingga ke halaman sekolah. Hari itu bukan jadwal ulangan tertulis, melainkan hari praktik keterampilan hidup bagi siswa sekolah dasar. Di bawah teras yang teduh, anak-anak belajar melipat pakaian sendiri, menata perlengkapan bekal, merapikan sepatu, hingga berbagi tugas membersihkan taman kelas. Di antara mereka ada yang tangannya langsung cekatan karena terbiasa membantu di rumah, dan ada pula yang tampak bingung bahkan sekadar mengikat tali sepatu sendiri. Sama seperti sepuluh provinsi dalam data panel kemarin, setiap anak membawa garis start yang sama sekali tidak seragam.",
+      "Bagi sebagian orang dewasa yang terbiasa mengukur mutu pendidikan semata-mata dari tebalnya lembar soal latihan, kegiatan seperti melipat baju atau menyiram tanaman mungkin tampak seperti selingan ringan. Padahal dalam psikologi perkembangan, justru aktivitas nyata yang menuntut koordinasi tangan, perencanaan langkah, dan tanggung jawab itulah yang membangun fondasi paling mahal bagi masa depan seorang anak: keyakinan bahwa dirinya mampu mengatasi tantangan hidup.",
+      "### Membentuk Self-Efficacy Lewat Tangan yang Bekerja",
+      "Psikolog terkemuka Albert Bandura memperkenalkan konsep self-efficacy atau efikasi diri—keyakinan mendalam seseorang terhadap kemampuannya menuntaskan persoalan nyata. Menariknya, sumber terkuat dari efikasi diri bukanlah pujian kosong yang diulang-ulang, melainkan pengalaman keberhasilan langsung atau mastery experiences. Anak yang sejak kecil segala urusan kecilnya selalu diambil alih oleh orang dewasa karena alasan kasihan atau ingin cepat selesai perlahan kehilangan kepercayaan pada tangannya sendiri. Ketika ia tumbuh dewasa dan menghadapi persoalan yang tidak memiliki kunci jawaban di belakang buku, ia mudah panik dan menunggu orang lain menyelamatkannya.",
+      "Sebaliknya, saat seorang siswa kelas tiga diberi kepercayaan merapikan rak buku sudut kelas lalu menyaksikannya tertata rapi berkat usahanya sendiri, otaknya merekam bukti konkret bahwa ia berdaya. Di halaman pagi itu aku menyaksikan Raka—murid yang biasanya paling pendiam saat pelajaran teori—memimpin kelompoknya membagi tugas menyapu dan menyusun pot bunga dengan sangat adil. Ketika ada teman yang tidak sengaja menumpahkan air, Raka tidak berteriak menyalahkan; ia langsung mengambil lap kain dan mengajak temannya mengeringkan lantai bersama.",
+      "Aku mencatat dalam hati betapa kegiatan lapangan yang tampak sederhana ini justru membuka bakat kepemimpinan dan kecerdasan sosial yang kerap luput dari rapor angka. Ketika anak-anak belajar bekerja sama merapikan tempat bermainnya, mereka sedang melatih fungsi eksekutif otak: menyusun urutan kerja, menahan ego, berbagi peran, dan menyelesaikan apa yang sudah dimulai. Kemampuan inilah yang kelak membedakan seorang dewasa yang hanya pandai mengkritik dari jauh dengan pribadi yang tangannya siap turun menyelesaikan masalah nyata di lingkungannya.",
+      "### Tangan Kecil yang Menyelesaikan Masalah Besar",
+      "Menjelang tengah hari, hujan rintik turun mendadak saat beberapa anak belum selesai merapikan perlengkapan piket. Tanpa menunggu aba-aba dariku, empat siswa berlari kecil membantu memindahkan kardus peralatan teman kelompok lain yang masih tertinggal di tepi lapangan agar tidak basah. Aku hanya berdiri diam di ambang pintu kelas, tersenyum melihat sebuah pelajaran yang tidak pernah tercantum di kisi-kisi ujian nasional mana pun sedang berlangsung dengan begitu hidup. Begitu koridor kembali tenang di sore hari, aku membuka buku catatanku karena ada satu kegelisahan yang tiba-tiba muncul: momen-momen emas seperti ini terlalu berharga jika hanya dibiarkan menguap bersama bel pulang tanpa pernah dituliskan."
+    ]
+  },
+  {
+    "id": "seni-menulis-untuk-guru",
+    "series": "Kisah 09",
+    "title": "Mengapa Setiap Guru Perlu Menulis Catatan Kelasnya Sendiri",
+    "category": "Refleksi",
+    "date": "17 Desember 2026",
+    "quote": "Mengajar menyalakan pelita untuk hari ini; menuliskannya menjaga cahaya itu tetap bisa dibaca oleh generasi pendidik berikutnya.",
+    "paragraphs": [
+      "### Harta Karun yang Menguap Setiap Bel Pulang",
+      "Sore itu di ruang guru yang mulai sepi, aku menuliskan kejadian tentang Raka dan empat temannya yang menyelamatkan kardus perlengkapan di tengah rintik hujan. Tiba-tiba aku tertegun menatap buku catatanku sendiri. Selama bertahun-tahun mengajar, berapa ribu momen luar biasa yang pernah kulihat di dalam kelas lalu hilang begitu saja dari ingatan? Sebuah perumpamaan sederhana yang tiba-tiba membuat mata murid paham pecahan, cara jenaka meredakan pertengkaran dua sahabat, atau pertanyaan polos seorang anak yang justru mengguncang cara pandangku sebagai orang dewasa—semuanya sering menguap habis karena kita terlalu lelah untuk menuliskannya meski hanya satu paragraf.",
+      "Banyak pendidik mengira menulis hanya milik akademisi di menara gading atau penulis buku terkenal yang punya waktu luang melimpah. Padahal dalam psikologi kognitif, menulis bukanlah pekerjaan tambahan setelah kita selesai berpikir, melainkan alat paling ampuh untuk menjernihkan pikiran itu sendiri. Psikolog James Pennebaker dalam penelitiannya tentang expressive writing menemukan bahwa menuangkan pengalaman dan refleksi harian ke dalam kata-kata terstruktur secara terukur menurunkan beban stres mental, merapikan emosi yang kusut, dan membantu otak menarik pelajaran yang sebelumnya tak terlihat.",
+      "### Dari Pengalaman Menjadi Praktik Reflektif",
+      "Pemikir pendidikan Donald Schon menyebut kebiasaan meninjau kembali apa yang terjadi di kelas sebagai reflective practice. Seorang guru yang mengajar sepuluh tahun tanpa pernah mencatat dan mengevaluasi pengalamannya berisiko hanya mengulang satu tahun pengalaman sebanyak sepuluh kali. Sebaliknya, guru yang meluangkan sepuluh menit setiap akhir pekan untuk menuliskan satu hal yang berhasil dan satu hal yang perlu diperbaiki akan melihat profesinya berubah menjadi laboratorium hidup yang terus bertumbuh.",
+      "Aku sendiri tidak pernah memulai dengan target ambisius membuat buku tebal. Aku hanya menuliskan tiga hal sederhana setiap Jumat sore: kejadian kecil yang paling menyentuh minggu ini, kesalahan pedagogisku yang paling jujur, dan satu ide segar untuk pekan depan. Tanpa terasa, tumpukan catatan pendek itu mulai membentuk peta perjalanan yang menolongku di hari-hari berat. Ketika semangat mengajar sedang surut oleh tumpukan administrasi, membuka kembali halaman-halaman lama selalu mengingatkanku mengapa dulu aku jatuh cinta pada profesi ini.",
+      "Menulis catatan kelas juga melatih kejujuran intelektual yang langka. Di atas kertas, kita belajar melihat kegagalan sebuah metode ajar bukan sebagai aib pribadi, melainkan sebagai data berharga untuk bereksperimen lebih bijak minggu berikutnya. Tidak perlu menunggu bahasa yang puitis atau referensi seluas lautan; kalimat paling jujur dari ruang kelas yang nyata selalu memiliki daya sentuh yang jauh lebih hidup dibandingkan teori kering yang tidak pernah mencium bau kapur dan keringat anak-anak.",
+      "### Surat Tak Terduga dari Rekan Sebaya",
+      "Sebulan setelah aku mulai membagikan beberapa catatan kelas sederhana itu kepada rekan sejawat, seorang guru muda yang baru tiga bulan bertugas mengirim pesan pendek di malam hari. Ia bercerita hampir saja menyerah menghadapi kelasnya yang ribut setiap siang, hingga ia membaca catatanku tentang lima menit pertama kehadiran utuh dan mencobanya pagi tadi—dan untuk pertama kalinya minggu ini ia pulang tanpa suara serak. Membaca pesan itu, dadaku terasa penuh oleh haru yang tenang. Rupanya sebuah catatan pendek yang kutulis di penghujung lelah sanggup menjadi peneduh bagi guru lain di ruang kelas yang jauh. Namun di saat bersamaan, melihat jam dinding yang sudah melewati pukul sebelas malam saat aku masih menatap layar, aku sadar aku sendiri sedang menghadapi musuh baru yang halus: godaan bekerja melampaui batas hingga hampir membakar diriku sendiri."
+    ]
+  },
+  {
+    "id": "psikologi-pengembangan-diri",
+    "series": "Kisah 10",
+    "title": "Psikologi Pengembangan Diri: Bertumbuh Pelan Tanpa Membakar Diri",
+    "category": "Psikologi Diri",
+    "date": "19 Desember 2026",
+    "quote": "Pertumbuhan yang sejati jarang terdengar riuh seperti kembang api; ia lebih mirip pertumbuhan cincin pohon yang diam-diam menguatkan batang setiap musim.",
+    "paragraphs": [
+      "### Ketika Niat Baik Berubah Menjadi Cambuk",
+      "Malam itu setelah membalas pesan guru muda tersebut, aku menutup laptop dengan mata perih dan bahu kaku. Di meja kerjaku masih terbuka daftar target bulan ini yang panjangnya hampir memenuhi satu halaman: menuntaskan tugas kuliah, menyiapkan modul ajar, menyelesaikan beberapa tulisan baru, berolahraga rutin, dan membaca buku tebal sebelum tidur. Anehnya, semakin panjang daftar rencana mengembangkan diri yang kutulis, semakin sempit pula rasa syukurku di penghujung hari. Begitu satu target meleset karena ada urusan keluarga atau tubuh yang meminta istirahat, suara dingin di kepalaku langsung mencap hari itu sebagai kegagalan total.",
+      "Di era modern yang dibanjiri konten motivasi agresif, banyak orang terjebak pada apa yang disebut psikolog sebagai produktivitas beracun atau toxic productivity. Kita diam-diam percaya bahwa nilai diri manusia hanya sah apabila seluruh jam terjaga diisi kesibukan yang bisa dipamerkan. Padahal pengembangan diri yang sehat sama sekali bukan upaya mengubah manusia menjadi mesin tanpa lelah. Pertumbuhan sejati selalu tunduk pada hukum biologi yang sederhana: otot tidak tumbuh saat terus-menerus dihajar beban tanpa henti, melainkan pada fase pemulihan setelah latihan yang terukur.",
+      "### Growth Mindset dan Welas Asih yang Sering Disalahpahami",
+      "Psikolog Stanford Carol Dweck memperkenalkan gagasan growth mindset—keyakinan bahwa kemampuan dapat diasah melalui strategi yang tepat dan latihan berkelanjutan. Namun banyak orang salah mengartikan pola pikir bertumbuh sebagai paksaan untuk selalu sempurna setiap hari. Di sinilah riset Kristin Neff tentang self-compassion atau welas asih pada diri menjadi penyeimbang yang krusial. Neff menemukan bahwa orang yang memperlakukan dirinya dengan jujur dan ramah saat terpeleset justru memiliki daya bangkit dan konsistensi jangka panjang yang jauh lebih tinggi dibandingkan perfeksionis yang gemar mencaci diri sendiri.",
+      "Ketika kita mencaci diri karena melewatkan satu jadwal, otak memicu respons stres yang justru mendorong pelarian ke kebiasaan buruk seperti menggulir layar tanpa ujung hingga larut malam. Sebaliknya, ketika kita mengakui dengan jujur bahwa hari ini tenaga sedang terbatas lalu memilih tidur lebih awal, besok pagi kita bangun dengan kejernihan yang siap kembali bekerja. Pertumbuhan tidak membutuhkan ledakan semangat semalam yang membuat kita habis napas di pekan kedua, melainkan ritme yang menghormati batas manusiawi kita.",
+      "Kelelahan emosional atau burnout jarang datang karena kita bekerja terlalu keras selama satu hari, melainkan karena kita membiarkan diri hidup berbulan-bulan tanpa ruang pulih dan tanpa rasa cukup. Mengizinkan diri beristirahat sebelum benar-benar roboh bukanlah tanda kelemahan tekad, melainkan strategi paling cerdas agar kita tetap mampu melayani keluarga, murid, dan karya kita dengan wajah ceria hingga puluhan tahun mendatang. Kita tidak pernah diminta menghabiskan seluruh minyak lampu hanya untuk bersinar terang satu malam lalu padam selamanya.",
+      "### Cincin Pohon di Halaman Belakang",
+      "Keesokan paginya aku berdiri sejenak di halaman belakang menatap bekas potongan batang pohon rambutan tua yang beberapa bulan lalu ditebang karena tumbang diterpa angin. Pada permukaan kayunya tampak puluhan garis melingkar tipis yang tersusun rapat dari pusat hingga kulit terluar. Setiap cincin itu adalah cerita satu musim—ada yang tebal saat hujan ramah, ada yang tipis saat kemarau panjang, namun tidak satu pun musim yang sia-sia dalam membuat batang itu kokoh berdiri puluhan tahun. Aku menarik napas panjang, mencoret separuh daftar target yang terlalu rakus di bukuku, dan memilih hanya menyisakan kebiasaan-kebiasaan kecil yang sanggup kurawat dengan gembira setiap hari."
+    ]
+  },
+  {
+    "id": "merawat-kebiasaan-kecil",
+    "series": "Kisah 11",
+    "title": "Merawat Kebiasaan Kecil yang Mengubah Arah Hidup",
+    "category": "Psikologi Diri",
+    "date": "21 Desember 2026",
+    "quote": "Hidup jarang berubah karena satu keputusan dramatis di awal tahun; ia berubah diam-diam oleh pilihan kecil yang kita ulang saat tidak ada siapa pun yang bertepuk tangan.",
+    "paragraphs": [
+      "### Mengapa Semangat Awal Pekan Mudah Menguap",
+      "Setelah mencoret daftar target yang terlalu rakus itu, aku mulai memperhatikan sebuah pola lucu pada diriku sendiri selama bertahun-tahun. Setiap awal bulan atau awal tahun, aku selalu bersemangat membuat jadwal revolusioner: bangun pukul empat pagi, menulis seribu kata setiap hari, membaca lima puluh halaman, dan tidak menyentuh ponsel sepanjang sore. Hebatnya, jadwal itu selalu bertahan tepat empat hari. Pada hari kelima, begitu satu rapat molor atau badan agak meriang, seluruh rencana besar itu runtuh bagai menara kartu, lalu aku kembali pada kebiasaan lama sampai bulan depan.",
+      "Peneliti kebiasaan dari University of Southern California, Wendy Wood, menjelaskan rahasia yang melegakan sekaligus menohok: hampir separuh tindakan manusia setiap hari tidak dikendalikan oleh tekad sadar, melainkan oleh kebiasaan otomatis yang dipicu oleh lingkungan. Tekad atau willpower itu seperti baterai ponsel—penuh di pagi hari, tetapi hampir habis di sore hari setelah kita lelah mengambil ratusan keputusan kecil. Mengandalkan motivasi tinggi untuk menopang perubahan hidup ibarat membangun rumah di atas cuaca cerah; begitu hujan lelah turun, semuanya ikut roboh.",
+      "### Arsitektur Gesekan dan Identitas Harian",
+      "Alih-alih memaksa diri dengan target raksasa, sains perilaku menganjurkan dua langkah yang jauh lebih tenang dan efektif: memperkecil ukuran kebiasaan hingga nyaris mustahil ditolak otak, lalu menata lingkungan agar kebiasaan baik terasa paling mudah dilakukan. Peneliti perilaku BJ Fogg menyebut pendekatan ini sebagai kebiasaan mikro, sedangkan konsep arsitektur gesekan menekankan pentingnya menaruh hal baik tepat di depan mata. Aku mulai mencoba eksperimen sederhana: meletakkan buku catatan terbuka dan pena tepat di samping gelas air pagi, sementara pengisi daya ponsel kupindahkan ke meja sudut ruangan yang berjarak lima langkah dari kursi santai.",
+      "Target menulisku kuturunkan drastis dari seribu kata menjadi cukup satu paragraf setiap pagi setelah subuh. Terdengar remeh, bahkan hampir lucu. Namun keajaiban kecil mulai bekerja di minggu kedua: karena ambangnya sangat ringan, otakku tidak lagi merasa terancam untuk memulai. Dan begitu satu paragraf selesai ditulis, sering kali tangan meluncur sendiri menuliskan paragraf kedua dan ketiga tanpa paksaan. Lebih dalam lagi, setiap pagi saat aku menyelesaikan satu paragraf itu, aku sedang memberi bukti baru kepada diriku sendiri tentang siapa aku sebenarnya—bukan orang yang menunggu suasana hati datang, melainkan seseorang yang hadir secara setia.",
+      "Prinsip kedua yang menyelamatkan konsistensiku adalah aturan sederhana untuk tidak pernah absen dua kali berturut-turut. Bila hari ini jadwal benar-benar padat sehingga kebiasaan pagi terlewat, aku tidak lagi membuang seluruh pekan sebagai kegagalan; aku cukup kembali menulis satu paragraf keesokan paginya. Kelenturan semacam ini jauh lebih tahan banting menghadapi badai keseharian dibandingkan disiplin kaku yang patah sekali lalu hancur seluruhnya.",
+      "### Tumpukan Kecil yang Menjadi Bukit",
+      "Tepat tiga puluh hari setelah eksperimen tenang itu berjalan, aku membalik lembaran buku catatanku dari halaman pertama hingga halaman terakhir. Tanganku berhenti sejenak karena tak menyangka: tanpa satu malam pun begadang terpaksa dan tanpa satu kali pun merasa tercekik target, aku sudah mengumpulkan lebih dari dua belas ribu kata gagasan yang matang dan rapi. Ternyata arah kapal raksasa memang tidak diubah dengan membanting kemudi secara kasar di tengah badai, melainkan oleh pergeseran beberapa derajat yang dijaga konsisten setiap hari. Namun ujian sesungguhnya dari semua ketenangan ini justru datang keesokan siangnya, ketika sebuah kesalahpahaman mendadak memicu amarah di ruang rapat dan menguji apakah aku benar-benar mampu mengelola emosiku di hari yang tidak ramah."
+    ]
+  },
+  {
+    "id": "seni-mengelola-emosi",
+    "series": "Kisah 12",
+    "title": "Seni Mengelola Emosi di Hari yang Tidak Ramah",
+    "category": "Psikologi Diri",
+    "date": "23 Desember 2026",
+    "quote": "Antara pemicu yang menyakitkan dan reaksi yang kita keluarkan, selalu ada ruang sempit bernama jeda; di sanalah martabat dan kendali diri kita diuji.",
+    "paragraphs": [
+      "### Tiga Detik yang Hampir Merusak Satu Tahun Hubungan",
+      "Siang itu di sebuah pertemuan panitia kegiatan, sebuah komentar tajam terlontar tepat mengarah pada bagian pekerjaan yang sudah kukerjakan dengan sungguh-sungguh sejak pekan lalu. Nada bicaranya tergesa dan sedikit meremehkan, disaksikan beberapa rekan lain di ruangan yang sama. Seketika wajahku terasa panas, detak jantung meningkat cepat, dan di ujung lidahku sudah tersusun kalimat balasan yang sama tajamnya—kalimat yang pasti membuat ruangan terdiam sekaligus membela harga diriku saat itu juga.",
+      "Dalam neurosains emosi, Daniel Goleman menyebut lonjakan mendadak tersebut sebagai pembajakan amigdala atau amygdala hijack. Saat otak menafsirkan sebuah ucapan sebagai ancaman terhadap status atau harga diri kita, sistem saraf membanjiri tubuh dengan hormon stres dalam hitungan sepersekian detik, jauh lebih cepat daripada kemampuan korteks prefrontal untuk menimbang akibat jangka panjang. Banyak penyesalan terbesar dalam hidup manusia lahir hanya dari tiga puluh detik saat kita membiarkan gelombang biologis itu berbicara mewakili diri kita.",
+      "### Memberi Nama agar Gelombang Mereda",
+      "Beruntung, di detik aku hendak membuka mulut, aku teringat temuan peneliti neurosains sosial Matthew Lieberman tentang pelabelan afek atau affect labeling. Penelitian pemindaian otak menunjukkan bahwa sekadar mengenali dan memberi nama secara tenang pada emosi yang sedang muncul di dalam batin—misalnya berkata pelan di dalam hati bahwa aku sedang merasa tersinggung dan kelelahan—langsung menurunkan aktivitas amigdala dan mengembalikan kendali ke bagian otak rasional. Aku menunduk sejenak, meneguk sedikit air mineral di depanku, dan mengembuskan napas lebih panjang daripada tarikannya.",
+      "Enam detik jeda itu terasa seperti keabadian, tetapi cukup untuk mengubah seluruh arah percakapan. Alih-alih menyerang balik, aku berbicara dengan suara datar dan jernih: mengakui bagian mana yang memang bisa diperbaiki, sambil menunjukkan data kerja yang sudah berjalan tanpa nada defensif. Psikolog Viktor Frankl pernah menuliskan bahwa di antara stimulus dan respons selalu ada ruang jeda, dan di dalam ruang itulah terletak kebebasan manusia untuk memilih jati dirinya.",
+      "Mengelola emosi sama sekali bukan memendam rasa sakit sambil berpura-pura semuanya baik-baik saja. Ia adalah seni menunda ledakan sampai kita sanggup menyampaikan kebenaran dengan cara yang menyembuhkan, bukan melukai. Di dunia kerja maupun di dalam keluarga, kita sering mengira orang yang paling keras suaranya adalah orang yang paling kuat, padahal kematangan sejati justru tampak pada kemampuan seseorang menjaga kelembutan nada bicaranya ketika suasana sedang memanas. Sama seperti api yang merusak jika dibiarkan liar namun menghangatkan bila diletakkan di tungku yang tepat, kemarahan yang disaring lewat kesadaran sering kali berubah menjadi keberanian yang tenang, jujur, dan tegas tanpa menyisakan puing penyesalan.",
+      "### Ketika Ruangan yang Tegang Melunak Sendiri",
+      "Hal yang terjadi setelahnya sungguh di luar dugaanku. Karena tidak ada perlawanan emosional yang memanaskan ego, rekan yang tadi berbicara keras justru langsung melunakkan nadanya, meminta maaf karena ternyata ia salah membaca draf versi lama, lalu berterima kasih atas penjelasan yang tenang. Selepas rapat selesai, ia menghampiriku di teras sambil menepuk bahuku akrab. Saat berjalan pulang sore itu, aku merasa jauh lebih kuat bukan karena berhasil memenangkan debat, melainkan karena sanggup memenangkan diriku sendiri. Namun sesampainya di rumah, saat suasana kembali sepi, pikiranku justru berputar pada satu pilihan besar untuk tahun depan yang sudah berminggu-minggu menggantung di kepala—membuatku sadar bahwa musuh ketenangan berikutnya bukan lagi amarah dari luar, melainkan kebisingan pikiran yang berputar-putar di dalam kepalaku sendiri."
+    ]
+  },
+  {
+    "id": "memutus-overthinking",
+    "series": "Kisah 13",
+    "title": "Memutus Overthinking dan Menemukan Kejernihan Keputusan",
+    "category": "Psikologi Diri",
+    "date": "25 Desember 2026",
+    "quote": "Berpikir mendalam membawa kita menuju satu langkah nyata; overthinking hanya mengajak kita berjalan berputar di ruangan yang sama sampai tenaga habis sebelum melangkah.",
+    "paragraphs": [
+      "### Malam Ketika Kepala Menjadi Ruang Sidang Tanpa Hakim",
+      "Malam itu selepas salat isya, sebuah tawaran kolaborasi pengembangan program pendidikan untuk semester depan kembali muncul di kotak masuk surelku. Peluangnya baik, tetapi konsekuensinya jelas: waktu akhir pekanku akan semakin sempit di tengah kesibukan mengajar dan kuliah pascasarjana. Alih-alih menimbangnya dengan tenang selama lima belas menit, kepalaku malah membuka sidang panjang tanpa henti. Bagaimana jika aku menolak lalu menyesal? Bagaimana jika aku menerima lalu keteteran? Bagaimana penilaian orang lain jika aku terlihat kurang ambisius? Tanpa terasa dua jam berlalu, tidak ada satu pun keputusan yang lahir, sementara bahuku sudah tegang seperti habis mengangkat beban berat.",
+      "Psikolog Susan Nolen-Hoeksema meneliti jebakan ini secara mendalam dan menyebutnya sebagai ruminasi—pola berpikir berulang yang berputar di sekitar kekhawatiran tanpa bergerak menuju solusi konkret. Anehnya, saat sedang overthinking, kita sering merasa seolah sedang bersikap hati-hati dan cerdas. Padahal riset kognitif justru membuktikan bahwa terlalu banyak skenario pengandaian memicu kelumpuhan analisis dan memperburuk mutu keputusan karena memori kerja kita penuh sesak oleh ketakutan imajiner.",
+      "### Memindahkan Kebisingan dari Kepala ke Kertas",
+      "Salah satu cara paling sederhana namun ampuh untuk memutus lingkaran ruminasi adalah mengeluarkannya dari ruang gelap kepala ke permukaan kertas yang terang. Di dalam pikiran, tiga kekhawatiran bisa terasa seperti tiga puluh ancaman karena terus berputar tanpa batas. Begitu kutulis di selembar kertas dengan dua kolom sederhana—apa yang benar-benar bisa kukendalikan dan apa yang di luar kendaliku—separuh ketakutanku mendadak tampak mengecil.",
+      "Aku juga menerapkan aturan psikologi keputusan yang dikenal sebagai satisficing dari peraih Nobel Ekonomi Herbert Simon. Simon membedakan antara maximizer—orang yang tersiksa mencari keputusan paling sempurna tanpa celah sedikit pun—dan satisficer, orang yang menetapkan kriteria pokok yang jelas lalu berani memilih opsi yang cukup baik dan selaras dengan nilai hidupnya. Tidak ada keputusan manusia di dunia ini yang nol risiko; yang kita butuhkan bukanlah kepastian seratus persen sebelum melangkah, melainkan keberanian mengambil langkah yang paling jujur berdasarkan informasi hari ini.",
+      "Aku pun mengajukan satu pertanyaan pemutus keraguan yang jarang meleset: lima tahun dari sekarang, pilihan mana yang paling sesuai dengan manusia seperti apa aku ingin bertumbuh? Pertanyaan berjangka panjang semacam ini langsung memisahkan ketakutan jangka pendek—seperti sungkan menolak orang lain—dari komitmen hidup yang sungguh penting. Ketenangan tidak pernah datang dari memastikan tidak akan ada rintangan di depan, melainkan dari percaya bahwa jika kelak ada hal yang perlu disesuaikan, kita selalu sanggup belajar dan memperbaiki arah di tengah jalan. Seketika kabut di kepalaku mulai terbelah.",
+      "### Satu Kalimat yang Mengakhiri Dua Pekan Gelisah",
+      "Pukul sembilan malam, setelah memandang daftar nilai prioritasku di kertas—keluarga, kualitas mengajar di kelas, dan ketuntasan studi—jawabannya mendadak terasa begitu bening. Aku tidak harus menerima semua pintu yang terbuka hanya karena takut kehilangan kesempatan. Aku mengetik balasan surel yang sopan, hangat, dan tegas: menyetujui kontribusi di bagian yang benar-benar mampu kutuntaskan dengan baik, sekaligus jujur menolak peran tambahan yang akan mengorbankan kualitas waktuku. Begitu tombol kirim kutekan, rasa lega yang luar biasa turun menyapu seluruh dada. Malam itu aku tidur lebih nyenyak dari biasanya, menyadari bahwa di dunia yang terus berteriak menyuruh kita mengejar lebih banyak lagi, salah satu kekuatan psikologis paling langka hari ini adalah keberanian berkata cukup."
+    ]
+  },
+  {
+    "id": "keberanian-berkata-cukup",
+    "series": "Kisah 14",
+    "title": "Keberanian Berkata Cukup di Dunia yang Serba Cepat",
+    "category": "Psikologi Diri",
+    "date": "27 Desember 2026",
+    "quote": "Berkata cukup bukanlah tanda bahwa mimpi kita mengecil; ia adalah bukti bahwa kita akhirnya tahu mana hal yang sungguh berharga untuk dijaga.",
+    "paragraphs": [
+      "### Ketika Semua Orang Terlihat Berlari Lebih Cepat",
+      "Keesokan paginya, setelah menolak sebagian beban tambahan dengan jujur, sebuah perasaan aneh sempat menyelinap saat aku membuka media sosial lima menit di sela jam istirahat. Di layar tampak kabar rekan-rekan sebaya yang baru meluncurkan proyek besar, memenangkan penghargaan bergengsi, atau bepergian lintas negara. Sekejap saja bisikan lama di kepala kembali muncul: apakah keputusanku semalam untuk membatasi kesibukan berarti aku sedang tertinggal dari kereta zaman?",
+      "Dalam psikologi sosial, Leon Festinger merumuskan teori perbandingan sosial yang menjelaskan mengapa layar digital begitu piawai menguras kebahagiaan kita. Otak manusia berevolusi di desa kecil tempat kita hanya melihat beberapa puluh orang secara utuh—lengkap dengan kelebihan dan kelelahan mereka. Hari ini, dalam tiga puluh detik saja, kita membandingkan seluruh sisi di balik layar hidup kita yang penuh perjuangan dengan potongan sorotan terbaik milik ribuan orang di seluruh dunia. Hasilnya hampir pasti sama: rasa kurang yang tidak pernah kenyang meski pencapaian kita sebenarnya sudah jauh melampaui mimpi kita lima tahun lalu.",
+      "### Esensialisme dan Kedaulatan atas Waktu",
+      "Filsuf dan penulis pengembangan diri Greg McKeown merangkum seni memilih secara sadar ini sebagai esensialisme: melakukan lebih sedikit hal, tetapi melakukannya jauh lebih baik. Dalam ekonomi, kita mengenal konsep biaya peluang atau opportunity cost—setiap kali kita berkata ya pada satu kegiatan yang sebenarnya tidak selaras dengan panggilan hidup kita, diam-diam kita sedang berkata tidak pada hal lain yang jauh lebih mahal: makan malam tanpa terburu-buru bersama keluarga, membaca buku dengan tenang, atau menyiapkan bahan ajar yang benar-benar menyentuh hati murid.",
+      "Riset panjang Harvard Study of Adult Development yang mengikuti ratusan manusia selama lebih dari delapan dekade menemukan kesimpulan yang amat sederhana namun mengguncang: di penghujung usia, penentu terbesar kesehatan dan kebahagiaan manusia bukanlah seberapa panjang daftar gelar atau seberapa ramai jadwalnya, melainkan kualitas kehangatan relasi dengan orang-orang terdekatnya. Tidak ada seorang pun yang menyesal karena kurang sering membalas pesan kerja di hari Minggu, tetapi banyak sekali yang menyesal karena hadir secara fisik di rumah sementara pikirannya selalu tertinggal di tempat lain.",
+      "Menentukan batas cukup juga menyelamatkan ketulusan karya kita. Orang yang memeluk terlalu banyak peran sekaligus biasanya berakhir mengerjakan semuanya setengah hati, lalu kehilangan rasa gembira pada hal yang semula paling ia cintai. Sebaliknya, ketika kita berani menyederhanakan jadwal dan memilih fokus pada hal yang sungguh bermakna, kualitas kehadiran kita meningkat tajam di setiap ruangan yang kita masuki.",
+      "### Sore Tanpa Daftar Tugas",
+      "Minggu sore itu aku membuat keputusan kecil yang terasa mewah: menutup semua buku kuliah, meletakkan ponsel di laci kamar, dan duduk di beranda rumah menikmati teh hangat bersama keluarga sambil mendengarkan cerita-cerita remeh yang mengundang tawa. Tidak ada target produktivitas yang dicentang, tidak ada foto yang perlu diunggah demi bukti kebahagiaan. Namun tepat saat matahari turun perlahan di balik genteng rumah tetangga, sebuah perasaan utuh menyelimuti dadaku—perasaan kaya yang tidak pernah bisa dibeli oleh tambahan kesibukan apa pun. Aku tersenyum pelan, teringat bahwa sebulan penuh telah berlalu sejak pagi berkabut di tepi Sungai Batanghari, dan esok pagi aku ingin kembali berjalan ke dermaga yang sama untuk melihat sejauh mana diriku telah bertumbuh."
+    ]
+  },
+  {
+    "id": "pulang-ke-muara-menyambung-makna",
+    "series": "Kisah 15",
+    "title": "Pulang ke Muara: Menyambung Makna dari Setiap Langkah",
+    "category": "Psikologi Diri",
+    "date": "29 Desember 2026",
+    "quote": "Hidup yang utuh bukan hidup yang tanpa gelombang, melainkan hidup yang setiap langkah kecilnya—dari ruang kelas hingga doa sunyi—mengalir tenang menuju satu muara makna.",
+    "paragraphs": [
+      "### Kembali ke Bangku Semen yang Sama",
+      "Menjelang penghujung Desember, aku kembali duduk di bangku semen tepi Sungai Batanghari pada pukul enam pagi, persis seperti saat rangkaian catatan ini dimulai. Kabut tipis masih turun menyapa permukaan air, dan perahu ketek masih melaju dengan bunyi mesin yang akrab di telinga. Sungai di depanku tampak sama, tetapi aku tahu betul bahwa orang yang duduk di bangku ini hari ini bukanlah orang yang persis sama dengan sebulan yang lalu. Bahuku tidak lagi tegang oleh daftar kesibukan yang tak masuk akal, dan buku catatan kecil di tanganku kini terasa lebih berat oleh kisah-kisah nyata yang sempat kuabadikan.",
+      "Dalam psikologi naratif, peneliti Dan McAdams menjelaskan bahwa manusia membangun kesehatan mental dan arah hidup melalui identitas naratif—kemampuan merangkai potongan pengalaman sehari-hari, keberhasilan kecil, hingga kesalahan yang memalukan menjadi satu cerita yang utuh dan bermakna. Tanpa refleksi, hari-hari kita terasa seperti kepingan kaca berserakan yang cepat melukai. Namun ketika kita berhenti sejenak untuk menyambungkan benang merahnya, ternyata setiap peristiwa kecil sedang bekerja diam-diam membentuk kita menjadi manusia yang lebih matang.",
+      "### Benang Merah dari Kelas, Pasar, dan Warung Kopi",
+      "Aku membuka halaman demi halaman catatanku sambil tersenyum. Semua terasa saling bertaut begitu rapi. Kesabaran aliran Batanghari mengajariku mendengarkan hati Farhan di lima menit pertama kelas. Keberanian menjaga martabat murid menumbuhkan kejujuran kecil yang tak tergantikan oleh angka ujian. Percakapan singkat di lapak jeruk membuktikan bahwa nalar angka dan membaca mendalam adalah perisai kewarasan di era serba cepat. Dari meja makan yang jujur hingga obrolan larut malam bersama Bang Udin tentang intercept sepuluh provinsi, aku belajar satu hukum hidup yang paling adil: berhenti membandingkan titik nol kita dengan milik orang lain, lalu fokus merawat pertumbuhan dari garis start kita sendiri.",
+      "Dari tangan kecil murid-murid yang saling menolong di bawah hujan, catatan harian yang menghangatkan sesama guru, kebiasaan mikro yang menumbuhkan cincin pohon kehidupan, enam detik jeda di ruang rapat yang memadamkan amarah, hingga keberanian berkata cukup di dunia yang terlalu bising—semuanya bermuara pada satu temuan psikologi klasik dari Mihaly Csikszentmihalyi tentang aliran atau flow: kebahagiaan terdalam manusia lahir ketika pikiran yang jernih dan hati yang tenang dicurahkan sepenuhnya pada karya yang bermanfaat bagi sesama.",
+      "Di penghujung tahun ini aku semakin mengerti bahwa pengembangan diri sejati tidak pernah bertujuan menjadikan kita manusia paling sibuk atau paling dipuji. Ia hanyalah perjalanan pulang yang jujur menuju versi diri yang lebih sabar, lebih terdidik nalarnya, dan lebih lembut hatinya kepada sesama. Setiap ilmu yang kita pelajari di bangku kuliah, setiap peluh di ruang kelas, dan setiap hening yang kita jaga di pagi hari akhirnya akan diuji oleh satu pertanyaan sederhana: apakah kehadiran kita membuat orang di sekitar kita merasa sedikit lebih terang dan lebih aman?",
+      "### Perahu yang Kini Siap Menyeberang",
+      "Tukang perahu tua dari pagi pertama itu kembali melintas di pinggir dermaga sambil mengangkat tangannya menyapaku hangat. Kali ini ia tidak lagi menimba air bocor; perahunya meluncur ringan membelah cahaya matahari pagi yang keemasan. Aku menutup buku catatan, menarik napas dalam-dalam menghirup aroma air sungai yang segar, lalu berdiri dengan langkah yang mantap. Tahun baru di depan mungkin tetap membawa hujan, jadwal padat, dan pertanyaan-pertanyaan baru yang belum tentu mudah. Namun aku tidak lagi gentar melangkah, sebab aku telah menemukan kompasnya: berjalanlah dengan hati yang penuh, bekerjalah dengan nalar yang jernih, bertumbuhlah pelan tanpa membakar diri, dan biarkan setiap kebaikan kecil yang kita tanam hari ini menjadi sungai tenang yang menghidupkan banyak orang jauh melampaui usia kita sendiri."
+    ]
+  }
+];
+
+    let currentView = 'beranda';
+    let currentEssayId = null;
+    let activeEssayCat = 'Semua';
+    let studioUnlocked = false;
+    let authorChatMode = false;
+    let currentShareTarget = null;
+    let currentPhotoSrc = '';
+
+    function getAllEssays() {
+      let saved = [];
+      try { const r = safeStorage.get(KEY_ESSAYS); if (r) saved = JSON.parse(r); } catch (e) {}
+      const embedded = Array.isArray(window.EMBEDDED_CUSTOM_ESSAYS) ? window.EMBEDDED_CUSTOM_ESSAYS : [];
+      const merged = [];
+      const seen = new Set();
+      [...saved, ...embedded, ...DEFAULT_ESSAYS].forEach(item => {
+        if (item && item.id && !seen.has(item.id)) {
+          seen.add(item.id);
+          merged.push(item);
+        }
+      });
+      return merged;
+    }
+
+    function applyPhotoToUI(src) {
+      currentPhotoSrc = src || DEFAULT_AVATAR_SVG;
+      ['header-avatar', 'profile-photo', 'studio-photo-preview'].forEach(id => {
+        const img = document.getElementById(id);
+        if (!img) return;
+        img.onerror = function () {
+          if (this.src !== DEFAULT_AVATAR_SVG) {
+            this.src = DEFAULT_AVATAR_SVG;
+            currentPhotoSrc = DEFAULT_AVATAR_SVG;
+          }
+        };
+        img.src = currentPhotoSrc;
+      });
+    }
+
+    function initPhoto() {
+      const stored = safeStorage.get(KEY_PHOTO);
+      if (stored) applyPhotoToUI(stored);
+      else if (window.EMBEDDED_PHOTO_DATA) applyPhotoToUI(window.EMBEDDED_PHOTO_DATA);
+      else applyPhotoToUI('1000508330.jpg');
+    }
+
+    window.handlePhotoUpload = function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const maxDim = 520;
+          let w = img.width, h = img.height;
+          if (w > h && w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else if (h >= w && h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL('image/jpeg', 0.85);
+          safeStorage.set(KEY_PHOTO, dataUrl);
+          applyPhotoToUI(dataUrl);
+          showToast('Foto biodata dipasang! Klik Unduh novri.html di Studio agar permanen.');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.switchView = function (view) {
+      currentView = view;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('view-' + view);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-view') === view);
+      });
+      if (view === 'tulisan') closeEssayReader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const themes = [
+      { id: 'sepia', label: 'Sepia' },
+      { id: 'light', label: 'Terang' },
+      { id: 'dark', label: 'Gelap' }
+    ];
+    let themeIdx = 0;
+    window.cycleTheme = function () {
+      themeIdx = (themeIdx + 1) % themes.length;
+      const t = themes[themeIdx];
+      document.documentElement.setAttribute('data-theme', t.id);
+      document.getElementById('btn-theme').textContent = t.label;
+      safeStorage.set('novri_theme', t.id);
+    };
+
+    let readerSize = 15;
+    window.changeFontSize = function (delta) {
+      readerSize = Math.max(13, Math.min(20, readerSize + delta));
+      document.documentElement.style.setProperty('--reader-size', readerSize + 'px');
+      showToast('Ukuran huruf isi: ' + readerSize + 'px');
+    };
+
+    let rainCtx = null, rainGain = null, rainPlaying = false;
+    window.toggleRain = function () {
+      const btn = document.getElementById('btn-rain');
+      if (rainPlaying) {
+        if (rainCtx) rainCtx.suspend();
+        rainPlaying = false;
+        btn.classList.remove('active');
+        btn.textContent = 'Hujan';
+        return;
+      }
+      try {
+        if (!rainCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          rainCtx = new AC();
+          const bufSize = rainCtx.sampleRate * 2;
+          const buf = rainCtx.createBuffer(1, bufSize, rainCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          let lastOut = 0;
+          for (let i = 0; i < bufSize; i++) {
+            const white = Math.random() * 2 - 1;
+            data[i] = (lastOut + 0.03 * white) / 1.03;
+            lastOut = data[i];
+            data[i] *= 2.8;
+          }
+          const src = rainCtx.createBufferSource();
+          src.buffer = buf; src.loop = true;
+          const filter = rainCtx.createBiquadFilter();
+          filter.type = 'lowpass'; filter.frequency.value = 950;
+          rainGain = rainCtx.createGain();
+          rainGain.gain.value = parseFloat(document.getElementById('rain-vol').value || '0.35') * 0.45;
+          src.connect(filter); filter.connect(rainGain); rainGain.connect(rainCtx.destination);
+          src.start(0);
+        } else {
+          rainCtx.resume();
+        }
+        rainPlaying = true;
+        btn.classList.add('active');
+        btn.textContent = 'Hujan ON';
+      } catch (e) {
+        showToast('Audio hujan tidak didukung di browser ini.');
+      }
+    };
+    window.setRainVolume = function (val) {
+      if (rainGain) rainGain.gain.value = parseFloat(val) * 0.45;
+    };
+
+    function formatInline(raw) {
+      let s = esc(raw);
+      s = s.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+      s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+      return s;
+    }
+
+    function renderBodyWithQuote(paragraphs, quote) {
+      let html = '', pCount = 0, qDone = false;
+      (paragraphs || []).forEach(block => {
+        const lines = String(block || '').split('\n').map(l => l.trim()).filter(Boolean);
+        lines.forEach(line => {
+          if (line.startsWith('### ')) {
+            html += `<h3 class="rb-h3">${formatInline(line.slice(4))}</h3>`;
+          } else {
+            html += `<p>${formatInline(line)}</p>`;
+            pCount++;
+            if (!qDone && quote && pCount === 2) {
+              html += `<blockquote class="quote-box">“${esc(quote)}”</blockquote>`;
+              qDone = true;
+            }
+          }
+        });
+      });
+      if (!qDone && quote) html += `<blockquote class="quote-box">“${esc(quote)}”</blockquote>`;
+      return html;
+    }
+
+    function renderEssayCardHTML(e) {
+      const firstP = (e.paragraphs || []).find(p => !String(p).trim().startsWith('### ')) || '';
+      const meta = readingMeta(e.paragraphs);
+      return `<article class="essay-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+            <span class="badge badge-warm">${esc(e.series || 'Esai')} · ${esc(e.category)}</span>
+            <small style="color:var(--text-muted);font-size:0.73rem;">${esc(meta.label)}</small>
+          </div>
+          <h3 class="essay-card-title" onclick="openEssay('${esc(e.id)}')">${esc(e.title)}</h3>
+          <p class="essay-card-excerpt">${esc(firstP.replace(/\*/g, ''))}</p>
+        </div>
+        <div class="essay-card-foot">
+          <button type="button" class="btn btn-primary btn-sm" onclick="openEssay('${esc(e.id)}')">Baca Kisah</button>
+          <button type="button" class="btn btn-wa btn-sm" onclick="openShareModal('${esc(e.id)}')">Bagikan WA</button>
+        </div>
+      </article>`;
+    }
+
+    window.setEssayCat = function (cat) { activeEssayCat = cat; renderEssays(); };
+
+    window.renderEssays = function () {
+      const all = getAllEssays();
+      const totalWords = all.reduce((acc, item) => acc + countWords(item.paragraphs), 0);
+      const countEl = document.getElementById('stat-essay-count');
+      if (countEl) countEl.textContent = all.length;
+      const wordEl = document.getElementById('stat-word-count');
+      if (wordEl) wordEl.textContent = totalWords.toLocaleString('id-ID');
+
+      const homeList = document.getElementById('home-essay-list');
+      if (homeList) homeList.innerHTML = all.slice(0, 6).map(renderEssayCardHTML).join('');
+
+      const cats = ['Semua', ...Array.from(new Set(all.map(e => e.category)))];
+      const pillsEl = document.getElementById('essay-cat-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = cats.map(c =>
+          `<button type="button" class="tool-btn ${activeEssayCat === c ? 'active' : ''}" onclick="setEssayCat('${esc(c)}')">${esc(c)}</button>`
+        ).join('');
+      }
+
+      const q = (document.getElementById('essay-search')?.value || '').trim().toLowerCase();
+      const filtered = all.filter(e => {
+        const matchCat = activeEssayCat === 'Semua' || e.category === activeEssayCat;
+        const matchQ = !q || e.title.toLowerCase().includes(q) || e.category.toLowerCase().includes(q) || (e.paragraphs || []).join(' ').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById('essay-grid');
+      if (grid) {
+        grid.innerHTML = filtered.length ? filtered.map(renderEssayCardHTML).join('') : '<p style="color:var(--text-muted);">Tidak ada tulisan yang cocok dengan pencarian.</p>';
+      }
+    };
+
+    window.openEssay = function (id) {
+      const all = getAllEssays();
+      const idx = all.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const e = all[idx];
+      currentEssayId = id;
+
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById('view-tulisan').classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === 'tulisan'));
+
+      document.getElementById('essay-catalog-view').style.display = 'none';
+      document.getElementById('essay-reader-view').style.display = 'block';
+
+      const meta = readingMeta(e.paragraphs);
+      document.getElementById('er-badges').innerHTML =
+        `<span class="badge badge-warm">${esc(e.series || 'Kisah')}</span><span class="badge badge-neutral">${esc(e.category)}</span>`;
+      document.getElementById('er-title').textContent = e.title;
+      document.getElementById('er-meta').innerHTML =
+        `<span>Oleh <strong>Novriyandi, S.E., Gr.</strong></span><span>·</span><span>${esc(e.date)}</span><span>·</span><span>${esc(meta.label)}</span>`;
+      document.getElementById('er-body').innerHTML = renderBodyWithQuote(e.paragraphs, e.quote);
+      document.getElementById('essay-reader-wa-btn').onclick = () => openShareModal(id);
+
+      const prev = idx > 0 ? all[idx - 1] : null;
+      const next = idx < all.length - 1 ? all[idx + 1] : null;
+      document.getElementById('er-story-nav').innerHTML =
+        (prev ? `<button type="button" class="btn btn-outline btn-sm" onclick="openEssay('${esc(prev.id)}')">← ${esc(prev.series || 'Sebelumnya')}</button>` : '<span></span>') +
+        (next ? `<button type="button" class="btn btn-primary btn-sm" onclick="openEssay('${esc(next.id)}')">Lanjut ${esc(next.series || 'Berikutnya')} →</button>` : `<button type="button" class="btn btn-outline btn-sm" onclick="closeEssayReader()">Kembali ke Katalog</button>`);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.closeEssayReader = function () {
+      document.getElementById('essay-catalog-view').style.display = 'block';
+      document.getElementById('essay-reader-view').style.display = 'none';
+    };
+
+    function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines) {
+      const words = String(text || '').split(/\s+/);
+      let line = '', lines = [];
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + ' ' + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; }
+        else line = test;
+      }
+      if (line) lines.push(line);
+      lines.slice(0, maxLines).forEach((l, idx) => {
+        const finalL = (idx === maxLines - 1 && lines.length > maxLines) ? l.slice(0, -1) + '…' : l;
+        ctx.fillText(finalL, x, y + idx * lineH);
+      });
+    }
+
+    function drawShareCard(title, subtitle, category) {
+      const canvas = document.getElementById('share-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1200, H = 630;
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#f4ecd8');
+      grad.addColorStop(0.65, '#fbf6e8');
+      grad.addColorStop(1, '#e6d5b8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#382c1e'; ctx.lineWidth = 10; ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.strokeStyle = '#8a4b25'; ctx.lineWidth = 2; ctx.strokeRect(38, 38, W - 76, H - 76);
+
+      ctx.fillStyle = '#8a4b25'; ctx.fillRect(74, 76, 360, 44);
+      ctx.fillStyle = '#fbf6e8'; ctx.font = 'bold 20px system-ui, sans-serif';
+      ctx.fillText((category || 'e-LEARNING').toUpperCase(), 94, 105);
+
+      ctx.fillStyle = '#382c1e'; ctx.font = 'bold 44px Georgia, serif';
+      wrapCanvasText(ctx, title, 74, 185, 680, 56, 4);
+
+      ctx.fillStyle = '#5a4936'; ctx.font = 'italic 22px Georgia, serif';
+      wrapCanvasText(ctx, '“' + (subtitle || 'Portal Literasi & e-Learning Novriyandi, S.E., Gr.') + '”', 74, 438, 680, 31, 2);
+
+      ctx.fillStyle = '#8a4b25'; ctx.font = 'bold 25px Georgia, serif';
+      ctx.fillText('Novriyandi, S.E., Gr. — e-Learning', 74, 558);
+
+      const cx = 975, cy = 278, r = 150;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, r + 8, 0, Math.PI * 2); ctx.fillStyle = '#8a4b25'; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () {
+        const scale = Math.max((r * 2) / img.width, (r * 2) / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        ctx.drawImage(img, cx - dw / 2, cy - r, dw, dh);
+        ctx.restore();
+      };
+      img.onerror = function () {
+        ctx.fillStyle = '#382c1e'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+        ctx.fillStyle = '#f4ecd8'; ctx.font = 'bold 52px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillText('NSG', cx, cy + 18); ctx.restore();
+      };
+      img.src = currentPhotoSrc || DEFAULT_AVATAR_SVG;
+
+      ctx.fillStyle = '#382c1e'; ctx.font = 'bold 20px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Novriyandi, S.E., Gr.', cx, 474);
+      ctx.fillStyle = '#6d5b45'; ctx.font = '18px system-ui, sans-serif';
+      ctx.fillText('@novriiyandi · e-Learning', cx, 504);
+      ctx.textAlign = 'left';
+    }
+
+    window.openShareModal = function (id) {
+      const e = getAllEssays().find(x => x.id === id);
+      if (!e) return;
+      const baseUrl = window.location.href.split('?')[0];
+      const url = baseUrl + '?essay=' + encodeURIComponent(e.id);
+      currentShareTarget = {
+        title: e.title,
+        text: `*${e.title}*\nOleh: *Novriyandi, S.E., Gr. — e-Learning*\n\n“${e.quote || ''}”\n\nBaca selengkapnya di: ${url}`
+      };
+      document.getElementById('share-text-box').value = currentShareTarget.text;
+      document.getElementById('share-modal').classList.add('open');
+      drawShareCard(e.title, e.quote, (e.series ? e.series + ' · ' : '') + e.category);
+    };
+
+    window.closeShareModal = function () {
+      document.getElementById('share-modal').classList.remove('open');
+    };
+
+    window.sendToWhatsApp = function () {
+      if (!currentShareTarget) return;
+      window.open('https://wa.me/?text=' + encodeURIComponent(currentShareTarget.text), '_blank', 'noopener');
+    };
+
+    window.downloadShareCard = function () {
+      try {
+        const canvas = document.getElementById('share-canvas');
+        const link = document.createElement('a');
+        link.download = 'kartu-wa-' + (currentShareTarget ? currentShareTarget.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40) : 'novriyandi') + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Kartu PNG diunduh! Siap dilampirkan ke WhatsApp.');
+      } catch (e) {
+        showToast('Pasang foto lewat tombol Pasang/Ganti Foto agar kartu dapat diunduh sebagai PNG.');
+      }
+    };
+
+    function copyTextFallback(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => showToast('Teks siap disalin dari kotak.'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(okMsg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    }
+    window.copyShareText = function () {
+      if (!currentShareTarget) return;
+      copyTextFallback(currentShareTarget.text, 'Teks & tautan disalin!');
+    };
+
+    const DEFAULT_THREADS = [
+      {
+        id: 't1', name: 'Siti Rahma (Guru SD)', topic: 'Kesan membaca Kisah 02 & Kisah 07',
+        body: 'Cerita lima menit pertama sebelum mengajar dan tafsir intercept tiap provinsi bikin saya berhenti membandingkan diri dengan orang lain. Terima kasih Pak Novri!',
+        likes: 5, replies: [
+          { name: 'Novriyandi, S.E., Gr.', author: true, body: 'Alhamdulillah, terima kasih Bu Siti sudah membaca hingga tuntas. Semoga kelas selalu hangat dan penuh semangat!' }
+        ]
+      }
+    ];
+    const DEFAULT_CHAT = [
+      { author: true, sender: 'Novriyandi, S.E., Gr.', text: 'Assalamualaikum dan selamat datang di Ruang Obrolan e-Learning! Silakan sampaikan pertanyaan seputar 15 kisah, kumpulan e-Book, atau kolaborasi kepenulisan.' }
+    ];
+
+    function getThreads() {
+      try { const r = safeStorage.get(KEY_DISC); return r ? JSON.parse(r) : DEFAULT_THREADS; }
+      catch (e) { return DEFAULT_THREADS; }
+    }
+    function renderDiscussions() {
+      const list = getThreads();
+      document.getElementById('disc-list').innerHTML = list.map(t => `
+        <div class="thread-item">
+          <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+            <strong>${esc(t.topic)}</strong>
+            <small style="color:var(--text-muted);">${esc(t.name)}</small>
+          </div>
+          <p style="font-size:0.86rem;margin:0.42rem 0 0.58rem;">${esc(t.body)}</p>
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+            <button type="button" class="tool-btn" onclick="likeThread('${esc(t.id)}')">Suka (${t.likes || 0})</button>
+            <button type="button" class="tool-btn" onclick="toggleReplyBox('${esc(t.id)}')">Balas</button>
+          </div>
+          <div id="reply-box-${esc(t.id)}" class="inline-reply-box">
+            <input type="text" id="reply-input-${esc(t.id)}" class="form-input" placeholder="Tulis balasan Anda..." onkeydown="if(event.key==='Enter')submitInlineReply('${esc(t.id)}')" />
+            <div style="display:flex;gap:0.4rem;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="submitInlineReply('${esc(t.id)}')">Kirim Balasan</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleReplyBox('${esc(t.id)}')">Batal</button>
+            </div>
+          </div>
+          ${(t.replies || []).map(r => `
+            <div class="reply-item">
+              <strong>${esc(r.name)}</strong> ${r.author ? '<span class="badge badge-warm">Penulis</span>' : ''}
+              <p style="margin-top:0.2rem;">${esc(r.body)}</p>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+    window.addDiscussionThread = function () {
+      const name = document.getElementById('disc-name').value.trim() || 'Pembaca';
+      const topic = document.getElementById('disc-topic').value.trim();
+      const body = document.getElementById('disc-body').value.trim();
+      if (!topic || !body) { showToast('Mohon isi topik dan isi diskusi.'); return; }
+      const list = getThreads();
+      list.unshift({ id: 't' + Date.now(), name, topic, body, likes: 0, replies: [] });
+      safeStorage.set(KEY_DISC, JSON.stringify(list));
+      document.getElementById('disc-topic').value = '';
+      document.getElementById('disc-body').value = '';
+      renderDiscussions();
+      showToast('Utas diskusi berhasil ditambahkan!');
+    };
+    window.likeThread = function (id) {
+      const list = getThreads();
+      const item = list.find(x => x.id === id);
+      if (item) { item.likes = (item.likes || 0) + 1; safeStorage.set(KEY_DISC, JSON.stringify(list)); renderDiscussions(); }
+    };
+    window.toggleReplyBox = function (id) {
+      const box = document.getElementById('reply-box-' + id);
+      if (box) box.classList.toggle('open');
+    };
+    window.submitInlineReply = function (id) {
+      const inp = document.getElementById('reply-input-' + id);
+      if (!inp || !inp.value.trim()) return;
+      const list = getThreads();
+      const item = list.find(x => x.id === id);
+      if (item) {
+        item.replies = item.replies || [];
+        item.replies.push({
+          name: authorChatMode ? 'Novriyandi, S.E., Gr.' : (document.getElementById('disc-name').value.trim() || 'Pembaca'),
+          author: authorChatMode,
+          body: inp.value.trim()
+        });
+        safeStorage.set(KEY_DISC, JSON.stringify(list));
+        renderDiscussions();
+        showToast('Balasan terkirim!');
+      }
+    };
+
+    function getChat() {
+      try { const r = safeStorage.get(KEY_CHAT); return r ? JSON.parse(r) : DEFAULT_CHAT; }
+      catch (e) { return DEFAULT_CHAT; }
+    }
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      const msgs = getChat();
+      box.innerHTML = msgs.map(m => `
+        <div class="chat-msg ${m.author ? 'author' : 'user'}">
+          <div style="font-size:0.71rem;opacity:0.8;margin-bottom:0.2rem;">
+            <strong>${esc(m.sender)}</strong> ${m.author ? '✓' : ''}
+          </div>
+          <div>${esc(m.text)}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    window.toggleAuthorPinPanel = function () {
+      if (authorChatMode) {
+        authorChatMode = false;
+        document.getElementById('btn-author-mode').textContent = 'Mode Penulis';
+        showToast('Keluar dari Mode Penulis.');
+        return;
+      }
+      const p = document.getElementById('author-pin-panel');
+      p.style.display = p.style.display === 'flex' ? 'none' : 'flex';
+    };
+    window.activateAuthorChat = function () {
+      const inp = document.getElementById('author-pin-input');
+      if (inp.value.trim() === PIN_STUDIO) {
+        authorChatMode = true;
+        inp.value = '';
+        document.getElementById('author-pin-panel').style.display = 'none';
+        document.getElementById('btn-author-mode').textContent = 'Mode Penulis Aktif';
+        showToast('Mode Penulis aktif!');
+      } else {
+        showToast('PIN tidak sesuai.');
+      }
+    };
+    window.quickChat = function (txt) {
+      document.getElementById('chat-input').value = txt;
+      sendChatMessage();
+    };
+    window.sendChatMessage = function () {
+      const inp = document.getElementById('chat-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const msgs = getChat();
+      msgs.push({ author: authorChatMode, sender: authorChatMode ? 'Novriyandi, S.E., Gr.' : 'Pembaca', text: txt });
+      if (!authorChatMode) {
+        let auto = 'Terima kasih atas pesannya! Untuk diskusi lanjutan atau kolaborasi, silakan juga hubungi email yandinovri77@gmail.com atau DM Instagram @novriiyandi.';
+        const low = txt.toLowerCase();
+        if (low.includes('ebook') || low.includes('e-book') || low.includes('buku')) {
+          auto = 'Seluruh kumpulan e-Book Novriyandi dapat diakses gratis melalui Laman Resmi di menu Beranda atau Profil: https://website-without-coding-4b1c8c.netlify.app';
+        } else if (low.includes('tulisan') || low.includes('nulis')) {
+          auto = 'Tentu boleh! Silakan kirim draf tulisan Anda melalui email yandinovri77@gmail.com atau hubungi Instagram @novriiyandi.';
+        } else if (low.includes('mendidik')) {
+          auto = 'Kunci mendidik dengan hati adalah hadir utuh di lima menit pertama kelas, membangun rasa aman emosional, dan menghargai proses belajar setiap anak.';
+        }
+        msgs.push({ author: true, sender: 'Novriyandi, S.E., Gr. (Asisten Penulis)', text: auto });
+      }
+      safeStorage.set(KEY_CHAT, JSON.stringify(msgs));
+      inp.value = '';
+      renderChat();
+    };
+
+    window.togglePinVisibility = function () {
+      const inp = document.getElementById('studio-pin-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    };
+    window.unlockStudio = function () {
+      const val = document.getElementById('studio-pin-input').value.trim();
+      const err = document.getElementById('studio-pin-err');
+      if (val === PIN_STUDIO) {
+        studioUnlocked = true;
+        err.textContent = '';
+        document.getElementById('studio-lock').style.display = 'none';
+        document.getElementById('studio-panel').style.display = 'block';
+        showToast('Studio Penulis terbuka!');
+      } else {
+        err.textContent = 'PIN salah. Hubungi yandinovri77@gmail.com atau IG @novriiyandi untuk kontribusi tulisan.';
+      }
+    };
+    window.lockStudio = function () {
+      studioUnlocked = false;
+      document.getElementById('studio-pin-input').value = '';
+      document.getElementById('studio-lock').style.display = 'block';
+      document.getElementById('studio-panel').style.display = 'none';
+      showToast('Studio Penulis dikunci.');
+    };
+
+    window.publishNewEssay = function () {
+      const title = document.getElementById('st-title').value.trim();
+      const category = document.getElementById('st-cat').value;
+      const series = document.getElementById('st-series').value.trim() || 'Tulisan Baru';
+      const quote = document.getElementById('st-quote').value.trim();
+      const rawBody = document.getElementById('st-body').value.trim();
+      if (!title || !rawBody) { showToast('Judul dan isi tulisan wajib diisi.'); return; }
+      const paragraphs = rawBody.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      const newItem = {
+        id: 'essay-' + Date.now(),
+        series, title, category, quote,
+        date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }),
+        paragraphs
+      };
+      let saved = [];
+      try { const r = safeStorage.get(KEY_ESSAYS); if (r) saved = JSON.parse(r); } catch (e) {}
+      saved.unshift(newItem);
+      safeStorage.set(KEY_ESSAYS, JSON.stringify(saved));
+      document.getElementById('st-title').value = '';
+      document.getElementById('st-quote').value = '';
+      document.getElementById('st-body').value = '';
+      renderEssays();
+      showToast('Tulisan diterbitkan! Klik Unduh novri.html Terbaru agar permanen.');
+    };
+
+    window.exportStandaloneHTML = function () {
+      const cloneDoc = document.documentElement.cloneNode(true);
+      const embedScript = cloneDoc.querySelector('#embedded-data');
+      const photoToEmbed = safeStorage.get(KEY_PHOTO) || window.EMBEDDED_PHOTO_DATA || '';
+      let customEssays = [];
+      try { const r = safeStorage.get(KEY_ESSAYS); if (r) customEssays = JSON.parse(r); } catch (e) {}
+      if (embedScript) {
+        embedScript.textContent =
+          '\n    window.EMBEDDED_PHOTO_DATA = ' + JSON.stringify(photoToEmbed) + ';\n' +
+          '    window.EMBEDDED_CUSTOM_ESSAYS = ' + JSON.stringify(customEssays) + ';\n  ';
+      }
+      const htmlStr = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+      const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'novri.html'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Berkas novri.html terbaru berhasil diunduh!');
+    };
+
+    function initApp() {
+      window.addEventListener('scroll', () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+        const bar = document.getElementById('read-progress');
+        if (bar) bar.style.width = pct + '%';
+      });
+
+      const savedTheme = safeStorage.get('novri_theme');
+      if (savedTheme) {
+        const idx = themes.findIndex(t => t.id === savedTheme);
+        if (idx !== -1) {
+          themeIdx = idx;
+          document.documentElement.setAttribute('data-theme', savedTheme);
+          document.getElementById('btn-theme').textContent = themes[idx].label;
+        }
+      }
+
+      initPhoto();
+      renderEssays();
+      renderDiscussions();
+      renderChat();
+      switchView('beranda');
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qEssay = params.get('essay');
+        if (qEssay) openEssay(qEssay);
+      } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  })();
+  </script>
+</body>
+</html>
